@@ -54,7 +54,7 @@ gem "httparty", "~> 0.22"
 gem "twilio-ruby", "~> 7.0"
 
 # Authentication
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 
 # Xero accounting (invoice provider)
 gem "xero-ruby"
