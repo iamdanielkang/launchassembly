@@ -1,0 +1,32 @@
+<div class="max-w-2xl">
+  <div class="mb-8">
+    <%= link_to "&larr; Back to Invoices".html_safe, portal_invoices_path, class: "text-slate-400 hover:text-cream text-sm transition-colors" %>
+  </div>
+
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="font-display text-xl font-bold text-cream"><%= @invoice.description %></h1>
+      <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium
+        <%= case @invoice.status
+            when 'open' then 'bg-blue-500/10 text-blue-400'
+            when 'paid' then 'bg-emerald-500/10 text-emerald-400'
+            when 'void' then 'bg-red-500/10 text-red-400'
+            end %>">
+        <%= @invoice.status.capitalize %>
+      </span>
+    </div>
+
+    <p class="text-2xl text-cream font-bold">$<%= number_with_precision(@invoice.amount_dollars, precision: 2) %> <span class="text-slate-400 text-sm font-normal">AUD</span></p>
+    <p class="text-slate-500 text-sm mt-2">Issued: <%= @invoice.created_at.strftime("%d %b %Y") %></p>
+    <% if @invoice.paid_at.present? %>
+      <p class="text-emerald-400 text-sm mt-1">Paid: <%= @invoice.paid_at.strftime("%d %b %Y") %></p>
+    <% end %>
+
+    <% if @invoice.status == "open" && @invoice.hosted_url.present? %>
+      <div class="mt-6">
+        <%= link_to "Pay Invoice", @invoice.hosted_url, target: "_blank",
+            class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-6 rounded-lg text-sm transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+</div>

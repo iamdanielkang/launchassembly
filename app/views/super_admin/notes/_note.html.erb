@@ -1,0 +1,27 @@
+<div id="<%= dom_id(note) %>" class="bg-slate-900/50 rounded-lg p-4 ring-1 ring-white/[0.06]">
+  <p class="text-cream text-sm whitespace-pre-line"><%= note.body %></p>
+
+  <div class="flex items-center justify-between mt-2 gap-3 flex-wrap">
+    <div class="flex items-center gap-2 text-slate-500 text-xs flex-wrap">
+      <span><%= note.created_at.strftime("%d %b %Y %H:%M") %></span>
+      <% if note.contact %>
+        <span>·</span>
+        <%= link_to note.contact.name, super_admin_contact_path(note.contact),
+            class: "text-slate-400 hover:text-cream transition-colors" %>
+      <% end %>
+      <% if note.company %>
+        <span>·</span>
+        <%= link_to note.company.name, super_admin_company_path(note.company),
+            class: "text-slate-400 hover:text-cream transition-colors" %>
+      <% end %>
+      <% if note.opportunity %>
+        <span>·</span>
+        <%= link_to note.opportunity.name, super_admin_opportunity_path(note.opportunity),
+            class: "text-slate-400 hover:text-cream transition-colors" %>
+      <% end %>
+    </div>
+    <%= link_to "Delete", super_admin_note_path(note),
+        data: { turbo_method: :delete, turbo_confirm: "Delete this note?" },
+        class: "text-red-400 text-xs hover:text-red-300 transition-colors" %>
+  </div>
+</div>

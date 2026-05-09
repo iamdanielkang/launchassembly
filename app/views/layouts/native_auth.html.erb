@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" <%= platform_identifier %>>
+  <head>
+    <title>Sign In | Launch Assembly</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0">
+    <meta name="robots" content="noindex, nofollow">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-slate-950 text-cream antialiased min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-sm px-6">
+      <div class="text-center mb-8">
+        <h1 class="font-display text-2xl font-bold text-cream">Launch Assembly</h1>
+        <p class="text-slate-400 text-sm mt-1">CRM</p>
+      </div>
+
+      <% if alert.present? %>
+        <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm mb-4"><%= alert %></div>
+      <% end %>
+      <% if notice.present? %>
+        <div class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-4 py-3 rounded-lg text-sm mb-4"><%= notice %></div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>

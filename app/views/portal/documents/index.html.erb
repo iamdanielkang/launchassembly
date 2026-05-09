@@ -1,0 +1,36 @@
+<div class="mb-8">
+  <h1 class="font-display text-2xl font-bold text-cream">Documents</h1>
+</div>
+
+<div class="space-y-3">
+  <% @documents.each do |document| %>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-center justify-between">
+      <div>
+        <p class="text-cream font-medium"><%= document.title %></p>
+        <p class="text-slate-500 text-sm mt-1">Shared <%= document.shared_at&.strftime("%d %b %Y") %></p>
+        <% if document.signed? %>
+          <p class="text-emerald-400 text-xs mt-1">Signed <%= document.signed_at.strftime("%d %b %Y") %></p>
+        <% end %>
+      </div>
+      <div class="flex items-center gap-3">
+        <% if document.requires_signature? %>
+          <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium
+            <%= document.signed? ? 'bg-emerald-500/10 text-emerald-400' : 'bg-blue-500/10 text-blue-400' %>">
+            <%= document.signed? ? 'Signed' : 'Awaiting Signature' %>
+          </span>
+        <% end %>
+        <% if document.requires_signature? && !document.signed? %>
+          <%= link_to "Review & Sign", sign_portal_document_path(document),
+              class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-4 rounded-lg text-sm transition-colors" %>
+        <% else %>
+          <%= link_to "View", portal_document_path(document), class: "text-slate-400 hover:text-cream text-sm transition-colors" %>
+          <%= link_to "Download", download_portal_document_path(document), class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @documents.empty? %>
+    <p class="text-slate-500 text-sm">No documents yet.</p>
+  <% end %>
+</div>

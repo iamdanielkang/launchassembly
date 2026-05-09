@@ -1,0 +1,58 @@
+<%# Renders a "new note" form, attaching to whichever entity is in scope.
+
+  Locals:
+    note       — Note.new (or persisted note, but this partial is for new only)
+    attachable — the in-scope record: a Contact, Company, or Opportunity. Locked
+                 on (you can't uncheck it). Related entities (e.g. an opp's
+                 contact) are pre-checked but optional.
+%>
+
+<% locked_attrs = case attachable
+                  when Contact     then { contact_id: attachable.id }
+                  when Company     then { company_id: attachable.id }
+                  when Opportunity then { opportunity_id: attachable.id }
+                  end %>
+
+<% related_contact = attachable.is_a?(Opportunity) ? attachable.contact : nil %>
+<% related_company = case attachable
+                    when Contact     then attachable.company
+                    when Opportunity then attachable.company
+                    end %>
+<% related_opportunity = nil %>
+
+<%= form_with(model: note, url: super_admin_notes_path, class: "space-y-3") do |f| %>
+  <%= f.hidden_field locked_attrs.keys.first, value: locked_attrs.values.first %>
+
+  <%= f.text_area :body, placeholder: "Add a note...", rows: 2,
+      class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors resize-none" %>
+
+  <div class="flex flex-wrap items-center gap-3 text-xs">
+    <span class="text-slate-500">Attach to:</span>
+
+    <%# Locked checkbox for the in-scope entity %>
+    <label class="inline-flex items-center gap-1.5 text-slate-400 cursor-not-allowed opacity-80">
+      <input type="checkbox" checked disabled class="accent-amber-500">
+      <%= attachable.name %>
+      <span class="text-slate-500">(<%= attachable.class.name.downcase %>)</span>
+    </label>
+
+    <% if related_company %>
+      <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
+        <%= check_box_tag "note[company_id]", related_company.id, true, class: "accent-amber-500" %>
+        <%= related_company.name %>
+        <span class="text-slate-500">(company)</span>
+      </label>
+    <% end %>
+
+    <% if related_contact %>
+      <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
+        <%= check_box_tag "note[contact_id]", related_contact.id, true, class: "accent-amber-500" %>
+        <%= related_contact.name %>
+        <span class="text-slate-500">(contact)</span>
+      </label>
+    <% end %>
+  </div>
+
+  <%= f.submit "Add Note",
+      class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors cursor-pointer" %>
+<% end %>

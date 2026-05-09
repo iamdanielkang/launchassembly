@@ -1,0 +1,15 @@
+# robots.txt for Launch Assembly
+# https://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://launchassembly.com.au/sitemap.xml
+
+# Disallow admin/internal paths
+Disallow: /rails/
+Disallow: /up
+Disallow: /login
+Disallow: /super_admin
+Disallow: /portal

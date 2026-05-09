@@ -1,0 +1,65 @@
+<div data-controller="proposal-theme" class="max-w-4xl mx-auto">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="font-display text-2xl font-bold text-cream"><%= @proposal.title %></h1>
+      <p class="text-slate-400 text-sm mt-1">
+        <% if @proposal.accepted? %>
+          Accepted on <%= @proposal.accepted_at&.strftime("%d %b %Y") %>
+        <% else %>
+          Shared on <%= @proposal.shared_at&.strftime("%d %b %Y") %>
+        <% end %>
+      </p>
+    </div>
+    <div class="flex gap-2">
+      <%= link_to "Download PDF", download_portal_proposal_path(@proposal),
+          class: "bg-slate-800 hover:bg-slate-700 text-cream py-2 px-4 rounded-lg text-sm transition-colors border border-slate-700" %>
+      <button data-action="proposal-theme#toggle"
+              class="bg-slate-800 hover:bg-slate-700 text-cream py-2 px-3 rounded-lg text-sm transition-colors border border-slate-700"
+              title="Toggle light/dark mode">
+        <span data-proposal-theme-target="icon"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-10 transition-colors duration-200">
+    <%= render_markdown(@proposal.body) %>
+  </div>
+
+  <% if @proposal.accepted? %>
+    <div class="mt-6 bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-6">
+      <p class="text-emerald-300 font-semibold mb-2">Proposal accepted</p>
+      <p class="text-slate-300 text-sm">Thanks for accepting on <%= @proposal.accepted_at&.strftime("%d %b %Y") %>.</p>
+
+      <% open_invoices = @proposal.opportunity.invoices.where(status: %w[open paid]) %>
+      <% if open_invoices.any? %>
+        <div class="mt-4 space-y-2">
+          <% open_invoices.each do |invoice| %>
+            <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-lg px-4 py-3">
+              <div>
+                <p class="text-cream text-sm"><%= invoice.description %></p>
+                <p class="text-slate-500 text-xs">$<%= number_with_precision(invoice.amount_dollars, precision: 2) %> AUD · <%= invoice.status.capitalize %></p>
+              </div>
+              <% if invoice.status == "open" && invoice.hosted_url.present? %>
+                <%= link_to "Pay Now", invoice.hosted_url, target: "_blank",
+                    class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors" %>
+              <% elsif invoice.paid? %>
+                <span class="text-emerald-400 text-xs">Paid</span>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% elsif @proposal.shared? %>
+    <div class="mt-6 bg-slate-900 border border-slate-800 rounded-xl p-6 flex items-center justify-between gap-4">
+      <div>
+        <p class="text-cream font-semibold">Ready to move forward?</p>
+        <p class="text-slate-400 text-sm mt-1">Click Accept to confirm. <% if @proposal.opportunity.invoices.draft.any? %>You'll be taken straight to the invoice payment page.<% end %></p>
+      </div>
+      <%= button_to "Accept Proposal",
+          accept_portal_proposal_path(@proposal),
+          method: :post,
+          class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-3 px-6 rounded-lg text-sm transition-colors cursor-pointer shrink-0" %>
+    </div>
+  <% end %>
+</div>

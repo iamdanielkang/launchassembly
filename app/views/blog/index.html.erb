@@ -1,0 +1,51 @@
+<% content_for :title, "Blog | Launch Assembly" %>
+<% content_for :meta_description, "Insights on custom software development, AI automation, and building better business tools. From the Launch Assembly team." %>
+
+<nav class="fixed top-0 inset-x-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/50">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <%= link_to root_path, class: "font-display text-lg font-semibold tracking-tight text-cream" do %>
+      Launch<span class="text-amber-500">Assembly</span>
+    <% end %>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <%= link_to "Our difference", "#{root_path}#insight", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Approach", "#{root_path}#approach", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Work", "#{root_path}#work", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Process", "#{root_path}#process", class: "hover:text-cream transition-colors" %>
+      <%= link_to "FAQ", "#{root_path}#faq", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Blog", blog_index_path, class: "text-cream font-medium" %>
+    </div>
+    <div class="flex items-center gap-3">
+      <%= render "shared/theme_toggle" %>
+      <%= link_to "Start a project", "#{root_path}#contact", class: "text-sm font-semibold bg-cream text-slate-950 px-4 py-2 rounded-md hover:bg-cream/90 transition-colors" %>
+    </div>
+  </div>
+</nav>
+
+<div class="pt-32 pb-24">
+  <div class="max-w-3xl mx-auto px-6">
+    <header class="mb-16">
+      <h1 class="font-display text-4xl md:text-5xl font-semibold tracking-tight text-cream text-balance">Blog</h1>
+      <p class="mt-4 text-slate-400 text-lg text-pretty max-w-[48ch]">Thoughts on building software, shipping fast, and the tools that make it possible.</p>
+    </header>
+
+    <% if @blog_posts.any? %>
+      <div class="divide-y divide-slate-800/60">
+        <% @blog_posts.each do |post| %>
+          <%= link_to blog_path(post), class: "block group py-8 first:pt-0" do %>
+            <article>
+              <div class="text-sm text-slate-500 tabular-nums">
+                <span><%= (post.body.split.size / 200.0).ceil %> min read</span>
+              </div>
+              <h2 class="font-display text-xl md:text-2xl font-semibold tracking-tight text-cream mt-3 group-hover:text-amber-500 transition-colors"><%= post.title %></h2>
+              <% if post.meta_description.present? %>
+                <p class="text-slate-400 mt-2 text-pretty"><%= post.meta_description %></p>
+              <% end %>
+            </article>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-slate-500 text-center py-16">No posts yet. Check back soon.</p>
+    <% end %>
+  </div>
+</div>

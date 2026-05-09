@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "contact_score_#{@contact.id}" do %>
+  <%= render partial: "super_admin/contacts/score_badge", locals: { contact: @contact } %>
+<% end %>

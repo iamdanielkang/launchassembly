@@ -1,0 +1,28 @@
+<%= turbo_frame_tag "notes_panel_frame" do %>
+  <div class="flex items-center justify-between p-5 border-b border-white/[0.06]">
+    <div>
+      <h3 class="font-display text-lg font-semibold text-cream">Notes</h3>
+      <p class="text-slate-500 text-xs mt-0.5"><%= @contact.name %></p>
+    </div>
+    <button data-action="click->notes-panel#close" class="text-slate-500 hover:text-cream transition-colors cursor-pointer">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="p-5 border-b border-white/[0.06]">
+    <%= render "super_admin/notes/form", note: Note.new, attachable: @contact %>
+  </div>
+
+  <div class="flex-1 overflow-y-auto p-5">
+    <div id="notes_list_<%= dom_id(@contact) %>" class="space-y-3">
+      <% @contact.notes.sort_by(&:created_at).reverse.each do |note| %>
+        <%= render partial: "super_admin/notes/note", locals: { note: note } %>
+      <% end %>
+    </div>
+    <% if @contact.notes.empty? %>
+      <p class="text-slate-500 text-sm text-center mt-4">No notes yet.</p>
+    <% end %>
+  </div>
+<% end %>

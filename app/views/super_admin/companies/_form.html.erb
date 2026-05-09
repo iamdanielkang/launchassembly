@@ -1,0 +1,37 @@
+<%= form_with(model: [:super_admin, company], class: "space-y-5") do |f| %>
+  <% if company.errors.any? %>
+    <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm">
+      <ul class="list-disc list-inside">
+        <% company.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :name, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :name, class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+    <div>
+      <%= f.label :domain, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :domain, placeholder: "acme.com.au",
+          class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :abn, "ABN", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :abn, class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+    <div>
+      <%= f.label :website, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :website, placeholder: "https://acme.com.au",
+          class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.submit class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-6 rounded-lg text-sm transition-colors cursor-pointer" %>
+  </div>
+<% end %>

@@ -1,0 +1,10 @@
+<span id="contact_score_<%= contact.id %>" data-controller="inline-status" onclick="event.stopPropagation()">
+  <%= form_with(model: [:super_admin, contact], method: :patch, data: { inline_status_target: "form" }, class: "inline") do |f| %>
+    <%= f.select :lead_score,
+        [["— no score", ""], ["★☆☆☆", 1], ["★★☆☆", 2], ["★★★☆", 3], ["★★★★", 4]],
+        { selected: contact.lead_score.to_s },
+        { class: "bg-transparent text-amber-400 text-sm cursor-pointer focus:outline-none appearance-none",
+          style: "background-image: none;",
+          data: { action: "change->inline-status#change" } } %>
+  <% end %>
+</span>

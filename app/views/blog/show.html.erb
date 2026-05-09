@@ -1,0 +1,81 @@
+<% content_for :title, "#{@blog_post.title} | Launch Assembly" %>
+<% content_for :meta_description, @blog_post.meta_description if @blog_post.meta_description.present? %>
+<% content_for :canonical_url, blog_url(@blog_post) %>
+
+<% content_for :structured_data do %>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "<%= j @blog_post.title %>",
+  "datePublished": "<%= @blog_post.published_at.iso8601 %>",
+  "dateModified": "<%= @blog_post.updated_at.iso8601 %>",
+  "author": {
+    "@type": "Person",
+    "name": "Simon Thompson"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Launch Assembly",
+    "url": "https://launchassembly.com.au"
+  }<% if @blog_post.meta_description.present? %>,
+  "description": "<%= j @blog_post.meta_description %>"<% end %>
+}
+</script>
+<% end %>
+
+<nav class="fixed top-0 inset-x-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/50">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <%= link_to root_path, class: "font-display text-lg font-semibold tracking-tight text-cream" do %>
+      Launch<span class="text-amber-500">Assembly</span>
+    <% end %>
+    <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+      <%= link_to "Our difference", "#{root_path}#insight", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Approach", "#{root_path}#approach", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Work", "#{root_path}#work", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Process", "#{root_path}#process", class: "hover:text-cream transition-colors" %>
+      <%= link_to "FAQ", "#{root_path}#faq", class: "hover:text-cream transition-colors" %>
+      <%= link_to "Blog", blog_index_path, class: "text-cream font-medium" %>
+    </div>
+    <div class="flex items-center gap-3">
+      <%= render "shared/theme_toggle" %>
+      <%= link_to "Start a project", "#{root_path}#contact", class: "text-sm font-semibold bg-cream text-slate-950 px-4 py-2 rounded-md hover:bg-cream/90 transition-colors" %>
+    </div>
+  </div>
+</nav>
+
+<article class="pt-32 pb-24">
+  <div class="max-w-[44rem] mx-auto px-6">
+    <div class="mb-10">
+      <%= link_to blog_index_path, class: "inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-cream transition-colors" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-3.5">
+          <path fill-rule="evenodd" d="M9.78 4.22a.75.75 0 0 1 0 1.06L7.06 8l2.72 2.72a.75.75 0 1 1-1.06 1.06L5.47 8.53a.75.75 0 0 1 0-1.06l3.25-3.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd" />
+        </svg>
+        All posts
+      <% end %>
+    </div>
+
+    <header class="mb-12">
+      <div class="text-sm text-slate-500 tabular-nums mb-4">
+        <span><%= (@blog_post.body.split.size / 200.0).ceil %> min read</span>
+      </div>
+      <h1 class="font-display text-4xl md:text-5xl font-semibold tracking-tight text-cream text-pretty"><%= @blog_post.title %></h1>
+    </header>
+
+    <div class="prose-blog">
+      <%= render_markdown(@blog_post.body) %>
+    </div>
+
+    <footer class="mt-16 pt-8 border-t border-slate-800/60">
+      <div class="flex items-center justify-between">
+        <%= link_to blog_index_path, class: "inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-cream transition-colors" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-3.5">
+            <path fill-rule="evenodd" d="M9.78 4.22a.75.75 0 0 1 0 1.06L7.06 8l2.72 2.72a.75.75 0 1 1-1.06 1.06L5.47 8.53a.75.75 0 0 1 0-1.06l3.25-3.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd" />
+          </svg>
+          All posts
+        <% end %>
+        <%= link_to "Start a project", "#{root_path}#contact", class: "text-sm font-semibold text-amber-500 hover:text-amber-400 transition-colors" %>
+      </div>
+    </footer>
+  </div>
+</article>

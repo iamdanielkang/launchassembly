@@ -1,0 +1,36 @@
+<div class="mb-8">
+  <h1 class="font-display text-2xl font-bold text-cream">Proposals</h1>
+  <p class="text-slate-400 text-sm mt-1">All proposals shared with you.</p>
+</div>
+
+<div class="space-y-3">
+  <% @proposals.each do |proposal| %>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 class="font-display text-lg font-bold text-cream"><%= proposal.title %></h2>
+          <% if proposal.accepted? %>
+            <span class="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full text-xs">Accepted</span>
+          <% end %>
+        </div>
+        <p class="text-slate-400 text-sm mt-1">
+          <% if proposal.accepted? %>
+            Accepted on <%= proposal.accepted_at&.strftime("%d %b %Y") %>
+          <% else %>
+            Shared on <%= proposal.shared_at&.strftime("%d %b %Y") %>
+          <% end %>
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <%= link_to "Download PDF", download_portal_proposal_path(proposal),
+            class: "bg-slate-800 hover:bg-slate-700 text-cream font-semibold py-2 px-4 rounded-lg text-sm transition-colors border border-slate-700" %>
+        <%= link_to "View Proposal", portal_proposal_path(proposal),
+            class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors" %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @proposals.empty? %>
+    <p class="text-slate-500 text-sm">No proposals shared yet.</p>
+  <% end %>
+</div>

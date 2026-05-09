@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= page_title %></title>
+    <%= viewport_meta_tag %>
+    <meta name="description" content="<%= content_for(:meta_description) || "Custom software for the AI era. Production-grade software, built onshore by senior engineers using modern AI tools." %>">
+    <meta name="author" content="Launch Assembly">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="robots" content="index, follow">
+    
+    <%# Canonical URL %>
+    <link rel="canonical" href="<%= content_for(:canonical_url) || request.original_url.split('?').first %>">
+    
+    <%# Open Graph / Facebook %>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Launch Assembly">
+    <meta property="og:url" content="<%= content_for(:canonical_url) || request.original_url.split('?').first %>">
+    <meta property="og:title" content="<%= content_for(:title) || "Launch Assembly — Custom software for the AI era" %>">
+    <meta property="og:description" content="<%= content_for(:meta_description) || "Custom software for the AI era. Production-grade software, built onshore by senior engineers using modern AI tools." %>">
+    <meta property="og:image" content="<%= content_for(:og_image).presence || image_url('launch-assembly-og-image.png') %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_AU">
+
+    <%# Twitter %>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= content_for(:title) || "Launch Assembly — Custom software for the AI era" %>">
+    <meta name="twitter:description" content="<%= content_for(:meta_description) || "Custom software for the AI era. Production-grade software, built onshore by senior engineers using modern AI tools." %>">
+    <meta name="twitter:image" content="<%= content_for(:og_image).presence || image_url('launch-assembly-og-image.png') %>">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Launch Assembly">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <%# JSON-LD Structured Data %>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://launchassembly.com.au/#organization",
+          "name": "Launch Assembly",
+          "url": "https://launchassembly.com.au",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "<%= "#{request.base_url}/icon.png" %>"
+          },
+          "description": "Custom software for the AI era. Production-grade software, built onshore by senior Australian engineers using modern AI tools.",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Australia"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Simon Thompson"
+          }
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://launchassembly.com.au/#service",
+          "name": "Launch Assembly",
+          "description": "Custom software development for the AI era. Internal tools, SaaS replacements, customer-facing products, AI features, and ops platforms, built onshore by senior Australian engineers.",
+          "url": "https://launchassembly.com.au",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Australia"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Custom Software Development Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Custom Software Development",
+                  "description": "Production-grade custom software for businesses: internal tools, SaaS replacements, customer-facing products, AI features, and ops platforms."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://launchassembly.com.au/#website",
+          "url": "https://launchassembly.com.au",
+          "name": "Launch Assembly",
+          "publisher": {
+            "@id": "https://launchassembly.com.au/#organization"
+          }
+        }
+      ]
+    }
+    </script>
+    <%= yield :structured_data %>
+
+    <%# Google Analytics %>
+    <% if ENV["GOOGLE_ANALYTICS_ID"].present? %>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<%= ENV["GOOGLE_ANALYTICS_ID"] %>"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '<%= ENV["GOOGLE_ANALYTICS_ID"] %>');
+    </script>
+    <% end %>
+    <%# End Google Analytics %>
+
+    <%# Meta Pixel Code %>
+    <% if ENV["META_PIXEL_ID"].present? %>
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '<%= ENV["META_PIXEL_ID"] %>');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=<%= ENV["META_PIXEL_ID"] %>&ev=PageView&noscript=1"
+    /></noscript>
+    <% end %>
+    <%# End Meta Pixel Code %>
+
+    <%= yield :head %>
+
+    <%# Google Fonts - Instrument Sans + Bricolage Grotesque %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <script>document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark")</script>
+  </head>
+
+  <body class="bg-slate-950 text-cream antialiased">
+    <%# Noise texture overlay (hidden in light mode) %>
+    <div class="fixed inset-0 pointer-events-none z-50 opacity-[0.015] theme-noise" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E');"></div>
+    
+    <%= yield %>
+  </body>
+</html>

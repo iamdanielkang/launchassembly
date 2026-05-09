@@ -1,0 +1,266 @@
+<div class="mb-2">
+  <%= link_to "← Opportunities", super_admin_opportunities_path,
+      class: "text-slate-400 hover:text-cream text-sm transition-colors" %>
+</div>
+
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+  <div>
+    <div class="flex items-center gap-3 flex-wrap">
+      <h1 class="font-display text-2xl font-semibold tracking-tight text-cream"><%= @opportunity.name %></h1>
+      <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium
+        <%= case @opportunity.stage
+            when "won"  then "bg-emerald-500/20 text-emerald-300"
+            when "lost" then "bg-red-500/10 text-red-400"
+            else "bg-slate-800 text-slate-300"
+            end %>">
+        <%= @opportunity.stage.humanize %>
+      </span>
+    </div>
+    <p class="text-slate-400 text-sm mt-1">
+      <% if @opportunity.contact %>
+        <%= link_to @opportunity.contact.name, super_admin_contact_path(@opportunity.contact),
+            class: "text-amber-500 hover:text-amber-400 transition-colors" %>
+      <% end %>
+      <% if @opportunity.company %>
+        <% if @opportunity.contact %> · <% end %>
+        <%= link_to @opportunity.company.name, super_admin_company_path(@opportunity.company),
+            class: "text-amber-500 hover:text-amber-400 transition-colors" %>
+      <% end %>
+    </p>
+  </div>
+  <div class="flex gap-2 flex-wrap">
+    <%= link_to "Edit", edit_super_admin_opportunity_path(@opportunity),
+        class: "bg-slate-800 hover:bg-slate-700 text-cream py-2 px-3 rounded-lg text-sm transition-colors ring-1 ring-white/10" %>
+    <%= link_to "Delete", super_admin_opportunity_path(@opportunity), data: { turbo_method: :delete, turbo_confirm: "Delete this opportunity? Its proposals/documents will go with it." },
+        class: "bg-red-500/10 hover:bg-red-500/20 text-red-400 py-2 px-4 rounded-lg text-sm transition-colors border border-red-500/20" %>
+  </div>
+</div>
+
+<%# Stage editor + summary %>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+  <div class="card rounded-xl p-5 relative z-10">
+    <p class="text-slate-400 text-xs uppercase tracking-wide mb-2 truncate">Move stage</p>
+    <%= form_with(url: update_stage_super_admin_opportunity_path(@opportunity), method: :patch, class: "flex gap-2") do |f| %>
+      <div class="flex-1">
+        <%= combobox_field name:        "stage",
+                           options:     Opportunity::STAGES.map { |s| { value: s, label: s.humanize } },
+                           selected:    @opportunity.stage,
+                           placeholder: "Select stage",
+                           blank:       false,
+                           searchable:  false %>
+      </div>
+      <%= f.submit "Apply", class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors cursor-pointer" %>
+    <% end %>
+  </div>
+
+  <div class="card rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase tracking-wide mb-1 truncate">Estimated value</p>
+    <p class="text-cream text-xl font-semibold tabular-nums"><% if @opportunity.estimated_value_cents.present? %>$<%= number_with_precision(@opportunity.estimated_value_dollars, precision: 0, delimiter: ",") %> AUD<% else %>—<% end %></p>
+  </div>
+
+  <div class="card rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase tracking-wide mb-1 truncate">Won / Lost</p>
+    <p class="text-cream text-sm">
+      <% if @opportunity.won_at %>Won <%= @opportunity.won_at.strftime("%d %b %Y") %><% elsif @opportunity.lost_at %>Lost <%= @opportunity.lost_at.strftime("%d %b %Y") %><% else %>Pending<% end %>
+    </p>
+    <% if @opportunity.lost_reason.present? %><p class="text-slate-500 text-xs mt-1"><%= @opportunity.lost_reason %></p><% end %>
+  </div>
+
+  <%= render "super_admin/companies/portal_panel", company: @opportunity.company %>
+</div>
+
+<%# Notes %>
+<div class="card rounded-xl p-6 mb-6">
+  <h3 class="font-display text-lg font-semibold text-cream mb-4">Notes</h3>
+  <div class="mb-4">
+    <%= render "super_admin/notes/form", note: Note.new, attachable: @opportunity %>
+  </div>
+  <div id="notes_list_<%= dom_id(@opportunity) %>" class="space-y-3">
+    <% @notes.each do |note| %>
+      <%= render "super_admin/notes/note", note: note %>
+    <% end %>
+    <% if @notes.empty? %>
+      <p class="text-slate-500 text-sm">No notes yet.</p>
+    <% end %>
+  </div>
+</div>
+
+<%# Proposals %>
+<div class="card rounded-xl p-6 mb-6">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="font-display text-lg font-semibold text-cream">Proposals</h3>
+    <%= link_to "+ New Proposal", new_super_admin_opportunity_proposal_path(@opportunity),
+        class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+  </div>
+
+  <div class="space-y-2">
+    <% @proposals.each do |proposal| %>
+      <div class="bg-slate-950/80 rounded-lg p-3 ring-1 ring-white/[0.06] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-cream text-sm font-medium truncate"><%= proposal.title %></p>
+          <p class="text-slate-500 text-xs"><%= proposal.updated_at.strftime("%d %b %Y") %></p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium
+            <%= case proposal.status
+                when "accepted" then "bg-emerald-500/20 text-emerald-300"
+                when "shared"   then "bg-amber-500/10 text-amber-400"
+                else                 "bg-slate-500/10 text-slate-400"
+                end %>">
+            <%= proposal.status.capitalize %>
+          </span>
+          <%= link_to "View", super_admin_opportunity_proposal_path(@opportunity, proposal),
+              class: "text-slate-400 hover:text-cream text-xs transition-colors" %>
+          <% unless proposal.shared? || proposal.accepted? %>
+            <%= link_to "Share", share_super_admin_opportunity_proposal_path(@opportunity, proposal),
+                data: { turbo_method: :post, turbo_confirm: "Share with the client?" },
+                class: "text-amber-500 hover:text-amber-400 text-xs transition-colors" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <% if @proposals.empty? %>
+      <p class="text-slate-500 text-xs italic">No proposals yet.</p>
+    <% end %>
+  </div>
+</div>
+
+<%# Invoices %>
+<div class="card rounded-xl p-6 mb-6">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="font-display text-lg font-semibold text-cream">Invoices</h3>
+    <%= link_to "+ New Invoice", new_super_admin_opportunity_invoice_path(@opportunity),
+        class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+  </div>
+
+  <div class="space-y-2">
+    <% @invoices.each do |invoice| %>
+      <div class="bg-slate-950/80 rounded-lg p-3 ring-1 ring-white/[0.06] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-cream text-sm truncate"><%= invoice.description %></p>
+          <p class="text-slate-500 text-xs">$<%= number_with_precision(invoice.amount_dollars, precision: 2) %> AUD</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <% if invoice.legacy_stripe? %>
+            <span class="text-slate-500 text-[10px] uppercase tracking-wide">Stripe</span>
+          <% end %>
+          <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium
+            <%= case invoice.status
+                when "draft" then "bg-slate-500/10 text-slate-400"
+                when "open"  then "bg-blue-500/10 text-blue-400"
+                when "paid"  then "bg-emerald-500/10 text-emerald-400"
+                when "void"  then "bg-red-500/10 text-red-400"
+                else "bg-slate-800 text-slate-300"
+                end %>">
+            <%= invoice.status.capitalize %>
+          </span>
+          <% if invoice.status == "draft" && !invoice.legacy_stripe? %>
+            <%= link_to "Finalize", finalize_invoice_super_admin_opportunity_invoice_path(@opportunity, invoice),
+                data: { turbo_method: :post, turbo_confirm: "Finalize this invoice in Xero?" },
+                class: "text-amber-500 hover:text-amber-400 text-xs transition-colors" %>
+          <% end %>
+          <% if invoice.status == "open" && invoice.xero_invoice_id.present? %>
+            <%= link_to "Resend Email", resend_email_super_admin_opportunity_invoice_path(@opportunity, invoice),
+                data: { turbo_method: :post },
+                class: "text-amber-500 hover:text-amber-400 text-xs transition-colors" %>
+          <% end %>
+          <% if invoice.hosted_url.present? %>
+            <%= link_to "Open", invoice.hosted_url, target: "_blank",
+                class: "text-emerald-500 hover:text-emerald-400 text-xs transition-colors" %>
+          <% end %>
+          <% if invoice.status.in?(%w[draft open]) %>
+            <%= link_to "Void", void_invoice_super_admin_opportunity_invoice_path(@opportunity, invoice),
+                data: { turbo_method: :post, turbo_confirm: "Void this invoice?" },
+                class: "text-red-400 hover:text-red-300 text-xs transition-colors" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <% if @invoices.empty? %>
+      <p class="text-slate-500 text-xs italic">No invoices yet.</p>
+    <% end %>
+  </div>
+</div>
+
+<%# Documents %>
+<div class="card rounded-xl p-6">
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="font-display text-lg font-semibold text-cream">Documents</h3>
+    <div class="flex gap-3 flex-wrap">
+      <%= link_to "+ NDA", new_super_admin_opportunity_document_path(@opportunity, template: "nda"),
+          class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+      <%= link_to "+ IP Agreement", new_super_admin_opportunity_document_path(@opportunity, template: "ip_agreement"),
+          class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+      <%= link_to "+ ToS", new_super_admin_opportunity_document_path(@opportunity, template: "tos"),
+          class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+      <%= link_to "+ Custom", new_super_admin_opportunity_document_path(@opportunity),
+          class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+    </div>
+  </div>
+
+  <%# Copy from another opportunity for the same company %>
+  <% other_docs = if @opportunity.company_id.present?
+                    Document.includes(:opportunity)
+                            .joins(:opportunity)
+                            .where(opportunities: { company_id: @opportunity.company_id })
+                            .where.not(opportunity_id: @opportunity.id)
+                            .where.not(status: "void")
+                  else
+                    Document.none
+                  end %>
+  <% if other_docs.any? %>
+    <details class="mb-3">
+      <summary class="text-amber-500 hover:text-amber-400 text-xs cursor-pointer">Copy a document from a previous opportunity from this company</summary>
+      <div class="mt-2 flex flex-col gap-1">
+        <% other_docs.each do |doc| %>
+          <%= link_to "#{doc.title} (#{doc.opportunity.name}, #{doc.status})",
+              new_super_admin_opportunity_document_path(@opportunity, copy_from_id: doc.id),
+              class: "text-slate-400 hover:text-cream text-xs" %>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
+
+  <div class="space-y-2">
+    <% @documents.each do |document| %>
+      <div class="bg-slate-950/80 rounded-lg p-3 ring-1 ring-white/[0.06] flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-cream text-sm truncate"><%= document.title %></p>
+          <p class="text-slate-500 text-xs"><%= document.document_type.humanize %> · <%= document.created_at.strftime("%d %b %Y") %></p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium
+            <%= case document.status
+                when "draft"  then "bg-slate-500/10 text-slate-400"
+                when "shared" then "bg-blue-500/10 text-blue-400"
+                when "signed" then "bg-emerald-500/10 text-emerald-400"
+                when "void"   then "bg-red-500/10 text-red-400"
+                end %>">
+            <%= document.status.capitalize %>
+          </span>
+          <%= link_to "View", super_admin_opportunity_document_path(@opportunity, document),
+              class: "text-slate-400 hover:text-cream text-xs transition-colors" %>
+          <% if document.draft? %>
+            <%= link_to "Edit", edit_super_admin_opportunity_document_path(@opportunity, document),
+                class: "text-amber-500 hover:text-amber-400 text-xs transition-colors" %>
+            <%= link_to "Share", share_super_admin_opportunity_document_path(@opportunity, document),
+                data: { turbo_method: :post, turbo_confirm: "Share this document with the client?" },
+                class: "text-amber-500 hover:text-amber-400 text-xs transition-colors" %>
+          <% end %>
+          <% if document.signed? %>
+            <%= link_to "PDF", super_admin_opportunity_document_path(@opportunity, document, format: :pdf),
+                class: "text-amber-500 hover:text-amber-400 text-xs transition-colors" %>
+          <% end %>
+          <% unless document.void? %>
+            <%= link_to "Void", void_document_super_admin_opportunity_document_path(@opportunity, document),
+                data: { turbo_method: :post, turbo_confirm: "Void this document?" },
+                class: "text-red-400 hover:text-red-300 text-xs transition-colors" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <% if @documents.empty? %>
+      <p class="text-slate-500 text-xs italic">No documents yet.</p>
+    <% end %>
+  </div>
+</div>

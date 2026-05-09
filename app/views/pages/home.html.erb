@@ -1,0 +1,484 @@
+<% content_for :title, "Launch Assembly — Custom software for the AI era" %>
+
+<% content_for :head do %>
+<style>
+  .v1-mono { font-variant-numeric: tabular-nums; }
+  .v1-hairline { border-color: rgba(45, 56, 72, 0.55); }
+  .v1-hairline-soft { border-color: rgba(45, 56, 72, 0.32); }
+  .v1-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(45, 56, 72, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(45, 56, 72, 0.16) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 35%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 35%, transparent 78%);
+  }
+  .v1-eyebrow {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .v1-link { transition: color .15s ease; }
+  .v1-link:hover { color: var(--color-cream); }
+  .v1-row { transition: background-color .15s ease; }
+  .v1-row:hover { background-color: rgba(28, 36, 50, 0.35); }
+  .v1-form-card {
+    background: rgba(21, 27, 35, 0.65);
+    border: 1px solid rgba(45, 56, 72, 0.55);
+    backdrop-filter: blur(8px);
+  }
+  .v1-headline { letter-spacing: -0.025em; font-weight: 700; line-height: 1.02; }
+  .v1-h2 { letter-spacing: -0.02em; font-weight: 700; line-height: 1.05; }
+  .v1-tag {
+    border: 1px solid rgba(45, 56, 72, 0.6);
+    background: rgba(28, 36, 50, 0.35);
+  }
+  .v1-card {
+    background: linear-gradient(160deg, rgba(28, 36, 50, 0.45), rgba(15, 20, 25, 0.7));
+    border: 1px solid rgba(45, 56, 72, 0.5);
+    transition: border-color .2s ease;
+  }
+  .v1-card:hover { border-color: rgba(245, 158, 11, 0.3); }
+
+  [data-theme="light"] .v1-hairline { border-color: rgba(209, 213, 219, 0.8); }
+  [data-theme="light"] .v1-hairline-soft { border-color: rgba(209, 213, 219, 0.5); }
+  [data-theme="light"] .v1-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(209, 213, 219, 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(209, 213, 219, 0.4) 1px, transparent 1px);
+  }
+  [data-theme="light"] .v1-row:hover { background-color: rgba(249, 250, 251, 0.8); }
+  [data-theme="light"] .v1-form-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    backdrop-filter: none;
+  }
+  [data-theme="light"] .v1-tag {
+    border: 1px solid rgba(209, 213, 219, 0.8);
+    background: rgba(249, 250, 251, 0.8);
+  }
+  [data-theme="light"] .v1-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(249, 250, 251, 0.95));
+    border: 1px solid rgba(209, 213, 219, 0.8);
+  }
+  [data-theme="light"] .v1-card:hover { border-color: rgba(217, 119, 6, 0.4); }
+</style>
+<% end %>
+
+<div class="bg-slate-950 text-cream">
+
+  <%# ── Nav ─────────────────────────────────────────────────────────── %>
+  <nav class="fixed top-0 inset-x-0 z-40 bg-slate-950/85 backdrop-blur-md border-b v1-hairline-soft">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-display text-lg font-semibold tracking-tight">
+        Launch<span class="text-amber-500">Assembly</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+        <a href="#insight" class="v1-link">Our difference</a>
+        <a href="#approach" class="v1-link">Approach</a>
+        <a href="#work" class="v1-link">Work</a>
+        <a href="#process" class="v1-link">Process</a>
+        <a href="#faq" class="v1-link">FAQ</a>
+        <%= link_to "Blog", blog_index_path, class: "v1-link" %>
+      </div>
+      <div class="flex items-center gap-3">
+        <%= render "shared/theme_toggle" %>
+        <a href="#contact" class="text-sm font-semibold bg-cream text-slate-950 px-4 py-2 rounded-md hover:bg-cream/90 transition-colors">Start a project</a>
+      </div>
+    </div>
+  </nav>
+
+  <%# ── Hero ─────────────────────────────────────────────────────── %>
+  <section class="relative pt-28 md:pt-36 pb-16">
+    <div class="absolute inset-0 v1-grid-bg pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-6">
+      <div class="grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center">
+
+        <div>
+          <span class="inline-flex items-center gap-2 v1-eyebrow text-amber-500 mb-5">
+            <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+            A new way to build software
+          </span>
+          <h1 class="font-display v1-headline text-5xl md:text-6xl xl:text-[56px]">
+            Custom software<br>built onshore.<br>
+            <span class="text-amber-500">Priced for the AI era.</span>
+          </h1>
+          <p class="mt-7 text-lg md:text-xl text-slate-400 leading-relaxed max-w-xl">
+            Production-grade software, built onshore by senior engineers using modern AI tools. The economics of custom software just changed, and we price accordingly.
+          </p>
+
+          <%# What we build tag strip %>
+          <div class="mt-8">
+            <div class="v1-eyebrow text-slate-500 mb-3">What we build</div>
+            <div class="flex flex-wrap gap-1.5">
+              <% ["Internal tools", "SaaS", "Customer-facing products", "AI features", "Ops platforms", "Mobile apps"].each do |tag| %>
+                <span class="v1-tag rounded-full px-2.5 py-1 text-[12px] text-slate-300"><%= tag %></span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="v1-form-card rounded-xl p-6 md:p-7">
+            <%= render "contacts/form", contact: Contact.new, form_id: "hero-contact-form", field_prefix: "hero_lead" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Testimonial strip ──────────────────────────────────────────── %>
+  <section class="border-y v1-hairline-soft">
+    <div class="max-w-5xl mx-auto px-6 py-10 grid md:grid-cols-2 gap-10 md:gap-12">
+      <div class="text-center">
+        <p class="text-base md:text-lg text-cream/85 leading-relaxed font-light">
+          "The speed and quality of delivery was genuinely impressive. I can't recommend Launch Assembly highly enough."
+        </p>
+        <p class="mt-3 v1-eyebrow text-slate-500">
+          Max Gorvel · Founder, Wellplay
+        </p>
+      </div>
+      <div class="text-center">
+        <p class="text-base md:text-lg text-cream/85 leading-relaxed font-light">
+          "Well done team, you've done a great job in a very tight timeframe."
+        </p>
+        <p class="mt-3 v1-eyebrow text-slate-500">
+          Alaa Armanyous · Chemist Link
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <%# ── The Insight ──────────────────────────────────────────────── %>
+  <section id="insight" class="py-24">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">Our difference</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          Senior engineers ship in <span class="text-amber-500">days</span> what used to take <span class="text-slate-500">months.</span>
+        </h2>
+        <p class="mt-6 text-slate-400 text-lg leading-relaxed max-w-2xl">
+          AI coding tools like Claude Code and Cursor changed what one experienced engineer can get done in a week. That's not a marginal speedup. It's a different cost structure for the same work. Most agencies still bill against the old one.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-px bg-slate-800/45 border v1-hairline">
+        <div class="bg-slate-950 p-8 md:p-10">
+          <div class="font-display text-amber-500 text-7xl md:text-8xl font-bold tracking-[-0.04em] leading-none">10×</div>
+          <p class="mt-5 text-slate-400 text-base leading-relaxed max-w-sm">
+            Productivity gain for senior engineers paired with modern AI coding tools.
+          </p>
+        </div>
+        <div class="bg-slate-950 p-8 md:p-10">
+          <div class="font-display text-cream text-7xl md:text-8xl font-bold tracking-[-0.04em] leading-none">~1×</div>
+          <p class="mt-5 text-slate-400 text-base leading-relaxed max-w-sm">
+            Change in what most agencies charge for the same work.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── The Alternatives ───────────────────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">The alternatives</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          Four ways businesses build software today.<br class="hidden md:block">
+          <span class="text-slate-500">Each with their own trade-offs.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <% [
+          ["Option 1", "Onshore agencies", ["$100k+ to start", "Hourly billing rewards delay", "Projects fail due to unforeseen issues being too costly to fix"]],
+          ["Option 2", "Offshore dev shops", ["Quality is a coin flip", "Communication and timezone friction", "You inherit the maintenance debt"]],
+          ["Option 3", "Off-the-shelf SaaS", ["Never quite fits how you work", "Can't be commercialised or resold", "Workarounds become the workflow"]],
+          ["Option 4", "Vibe coding it yourself", ["Demos that fall over with real users", "No architecture, no data model", "Unmaintainable past week one"]]
+        ].each do |label, title, points| %>
+          <div class="v1-card rounded-xl p-7">
+            <div class="v1-eyebrow text-slate-500 mb-3"><%= label %></div>
+            <h3 class="font-display text-xl font-semibold tracking-[-0.02em] mb-5"><%= title %></h3>
+            <ul class="space-y-3">
+              <% points.each do |point| %>
+                <li class="flex items-start gap-2.5 text-sm text-slate-400 leading-snug">
+                  <svg class="w-4 h-4 mt-0.5 text-red-400/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  <span><%= point %></span>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      </div>
+
+      <p class="mt-10 text-center text-slate-400 text-base max-w-2xl mx-auto">
+        Each one solves part of the problem. None of them solves all of it. So we built the version that does.
+      </p>
+    </div>
+  </section>
+
+  <%# ── How we build differently (the principles) ────────────────── %>
+  <section id="approach" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">The Launch Assembly approach</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          What custom software development should actually look like.
+        </h2>
+        <p class="mt-5 text-slate-400 text-lg leading-relaxed">
+          A short list of principles we run every project against. If we can't tick all of these, the project isn't worth taking on.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 border-y v1-hairline-soft py-12">
+        <% [
+          ["Properly engineered software", "Real architectural decisions, real data modelling, real system design by people who've shipped production software for years. AI just writes the characters of code; the judgment is human."],
+          ["Built onshore, in your timezone", "Same hours, same language, same legal jurisdiction. No 14-hour async loops to clarify a button label. No mystery contractor on the other side of the world."],
+          ["Prices that reflect the new reality", "If software is an order of magnitude more efficient to build, the price should reflect that. We pass the savings on instead of pocketing them."],
+          ["Fixed prices, not hourly", "Priced against the outcome, not the hours. Hourly billing rewards taking longer, which means our incentives shouldn't point opposite to yours."],
+          ["Scope that flexes within reason", "Real projects shift. We absorb small changes inside scope without re-quoting every meeting, and we say so up front when something is genuinely a v2 conversation."],
+          ["Maintenance that isn't a racket", "Bug fixes after launch are included for a meaningful window. Optional retainers after that, priced reasonably."]
+        ].each_with_index do |(title, copy), i| %>
+          <div class="flex gap-5">
+            <div class="v1-mono text-amber-500 text-xs tabular-nums shrink-0 pt-1"><%= "0#{i + 1}" %></div>
+            <div>
+              <h3 class="font-display text-lg font-semibold tracking-[-0.02em]"><%= title %></h3>
+              <p class="mt-2 text-slate-400 text-sm leading-relaxed"><%= copy %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Selected work ───────────────────────────────────────────── %>
+  <section id="work" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+        <div>
+          <span class="v1-eyebrow text-amber-500">Selected work</span>
+          <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">Real software, shipped.</h2>
+        </div>
+        <p class="text-slate-400 max-w-md text-sm md:text-base">All live right now. Click any to see for yourself.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <% projects = [
+          ["Podseeker", "podseeker.png", "Podcast intelligence SaaS. Scaled to 1000+ users, then sold.", "https://podseeker.co", true],
+          ["Hooroo.ai", "hooroo-ui-image.png", "AI answering service for home service businesses. Handles calls, books jobs.", "https://hooroo.ai", false],
+          ["ScoutUp.ai", "scoutup.png", "AI phone interviews for high-volume recruitment.", "https://scoutup.ai", false],
+          ["CrossChat AI", "crosschat-site.png", "Multi-model AI chat platform. Compare LLMs side by side.", "https://crosschatai.com", false],
+          ["Wellplay", "wellplay.png", "Marketplace for venues to book and manage live performers.", "https://wellplay.onrender.com/", false]
+        ] %>
+        <% projects.each do |name, img, copy, url, exited| %>
+          <a href="<%= url %>" target="_blank" rel="noopener" class="block border v1-hairline rounded-xl overflow-hidden hover:border-amber-500/40 transition-colors group">
+            <div class="aspect-[16/10] bg-slate-900 p-3 overflow-hidden">
+              <%= image_tag "portfolio/#{img}", class: "w-full h-full object-contain object-top rounded-md", alt: name %>
+            </div>
+            <div class="p-5 border-t v1-hairline-soft">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-display font-semibold text-cream text-sm tracking-tight"><%= name %></h3>
+                <div class="flex items-center gap-1.5">
+                  <span class="v1-eyebrow text-amber-500">Live</span>
+                  <% if exited %><span class="v1-eyebrow text-emerald-400">· Exited</span><% end %>
+                </div>
+              </div>
+              <p class="text-sm text-slate-400 leading-snug"><%= copy %></p>
+            </div>
+          </a>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Who we build for ────────────────────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">Who we build for</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          If you've got a real problem custom software can solve, we should talk.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-px bg-slate-800/45 border v1-hairline">
+        <% [
+          ["Operators stuck on SaaS that almost fits", "You're paying for tools that don't quite match how your team works. The workarounds have become the workflow. We build the version that fits."],
+          ["Founders shipping a product to customers", "You've got a niche, a market, an idea. You need something real in production. Real architecture, real auth, real billing. Not a demo."],
+          ["Teams drowning in manual workflows", "Spreadsheets, copy-paste between systems, the same form filled in three times. We replace the manual layer with software that runs itself."],
+          ["Companies replacing legacy software", "Old internal tools held together by one person who left. We rebuild it properly, migrate the data, and hand it back maintainable."]
+        ].each do |title, copy| %>
+          <div class="bg-slate-950 p-8">
+            <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">
+              <span class="text-amber-500/80 mr-2">→</span><%= title %>
+            </h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed"><%= copy %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── How a project actually works ────────────────────────────── %>
+  <section id="process" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="v1-eyebrow text-amber-500">The process</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">How we run a project from kickoff to launch.</h2>
+      </div>
+      <ol class="border-y v1-hairline-soft">
+        <% [
+          ["Discovery", "A real conversation about what you're trying to do, who it's for, and what success looks like. No pressure to commit. We'll tell you if we're not the right fit."],
+          ["Proposal", "A detailed scope with a fixed price. You see exactly what you're getting before you sign anything. Deposit kicks the project off."],
+          ["Build & deploy", "We build in the open, on a live URL. Push regularly. You can poke at it as it takes shape, not just review a wireframe and wait."],
+          ["Feedback & revision", "Real software in front of real users surfaces things wireframes never could. We iterate against actual usage, not hypothetical specs."],
+          ["Launch & handover", "Final deploy, documentation, credentials, walkthrough with your team. Bug fixes covered for a meaningful window. Optional retainer if you want ongoing work."]
+        ].each_with_index do |(t, c), i| %>
+          <li class="flex gap-6 py-6 border-b v1-hairline-soft last:border-b-0">
+            <div class="v1-mono text-amber-500 text-xs tabular-nums w-8 shrink-0 pt-1.5"><%= "0#{i + 1}" %></div>
+            <div>
+              <h3 class="font-display font-semibold text-cream tracking-tight"><%= t %></h3>
+              <p class="mt-1.5 text-slate-400 text-sm leading-relaxed"><%= c %></p>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  </section>
+
+  <%# ── After launch ──────────────────────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">After launch</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          What happens once it's live.
+        </h2>
+        <p class="mt-5 text-slate-400 text-lg leading-relaxed">
+          Most agencies disappear at handover, or charge a fortune to come back. We don't run it that way.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-px bg-slate-800/45 border v1-hairline">
+        <% [
+          ["Bug fixes included", "If something we built breaks, we fix it. Built into every project, not a separate line item."],
+          ["Optional retainers", "Ongoing improvements, small features, monitoring. Priced honestly, cancellable any time."],
+          ["Extensions and v2s", "Most clients come back to add more. Same team, same codebase, no onboarding tax to start the next phase."]
+        ].each do |title, copy| %>
+          <div class="bg-slate-950 p-7 md:p-8">
+            <h3 class="font-display text-lg font-semibold tracking-[-0.02em]"><%= title %></h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed"><%= copy %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Blog ──────────────────────────────────────────────────── %>
+  <% if @blog_posts.present? %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+        <div>
+          <span class="v1-eyebrow text-amber-500">From the blog</span>
+          <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">Latest thinking.</h2>
+        </div>
+        <%= link_to "View all posts →", blog_index_path, class: "text-sm text-amber-500 hover:text-amber-400 transition-colors font-medium" %>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <% @blog_posts.each do |post| %>
+          <%= link_to blog_path(post), class: "block v1-card rounded-xl p-7 group" do %>
+            <h3 class="font-display text-lg font-semibold tracking-[-0.02em] text-cream group-hover:text-amber-500 transition-colors leading-snug"><%= post.title %></h3>
+            <% if post.meta_description.present? %>
+              <p class="mt-3 text-sm text-slate-400 leading-relaxed line-clamp-3"><%= post.meta_description %></p>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+  <% end %>
+
+  <%# ── About Simon ──────────────────────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-4xl mx-auto px-6 grid md:grid-cols-[1fr_2fr] gap-10 items-start">
+      <div class="w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden ring-1 ring-slate-800">
+        <%= image_tag "Simon Thompson headshot.JPG", class: "w-full h-full object-cover", alt: "Simon Thompson" %>
+      </div>
+      <div>
+        <span class="v1-eyebrow text-amber-500">A note from the founder</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-4xl">Hey, I'm Simon.</h2>
+        <div class="mt-5 space-y-4 text-slate-400 leading-relaxed">
+          <p>I've spent years building, launching, and scaling software. My own products, plus other people's. Coaching founders at accelerators, shipping tools used by thousands.</p>
+          <p>The best software is built around how you actually work, not the other way around. Too many businesses pay for SaaS that almost fits, or lose hours every week to manual processes that should be automated.</p>
+          <p>Launch Assembly exists because the tools changed and most of the industry hasn't caught up yet. We build software that fits your business properly. Onshore, fixed scope, real engineering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── FAQ ─────────────────────────────────────────────────────── %>
+  <section id="faq" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="font-display v1-h2 text-3xl md:text-5xl text-center mb-12">Common questions.</h2>
+      <div data-controller="faq" class="border-y v1-hairline-soft">
+        <% [
+          ["What kinds of projects do you take on?",
+           "Internal tools, ops platforms, SaaS replacements, customer-facing products, AI features, mobile apps via Hotwire Native. Most projects fall somewhere in the range a small team could realistically use or ship to customers. If it needs hundreds of engineers and three years, that's not us."],
+          ["How is this different from a normal agency?",
+           "Most agencies haven't restructured around modern AI tooling, so they price like it's still 2022. We're built around it. That changes what's possible inside a fixed scope and a fixed price."],
+          ["How is this different from offshore?",
+           "Same timezone, same language, same legal jurisdiction. Senior engineers on the actual build, not coordinating contractors who are coordinating other contractors. The work doesn't get translated through three layers before it lands."],
+          ["What technology do you build with?",
+           "Ruby on Rails, Hotwire, Tailwind, PostgreSQL, deployed on Fly.io. Mobile via Hotwire Native (one codebase, real native apps for iOS and Android). AI features via the Anthropic API. Battle-tested stack we know inside out, which is part of how we move fast."],
+          ["Will it integrate with our existing tools?",
+           "Yes. CRM, accounting, email, payments, internal APIs, whatever you're already using. We confirm integration scope in the proposal so there are no surprises."],
+          ["What if our requirements shift mid-build?",
+           "Small changes inside scope are absorbed without re-quoting every meeting. Significant new work is flagged as a v2 conversation up front so you can decide what's worth doing now versus later. Either way, no hourly drift."],
+          ["Do you do mobile apps?",
+           "Yes, via Hotwire Native. One Rails codebase wrapped in thin native iOS and Android shells. Real native behaviour (push, camera, GPS, native transitions) without the cost or duplication of two separate native codebases."],
+          ["What happens after launch?",
+           "Bug fixes for what we built are included. Optional retainers for ongoing improvements, monitoring, and small features. You can also just walk away with everything we built and run it yourself."],
+          ["What if I'm not satisfied?",
+           "We iterate until you are. If we genuinely can't deliver what was scoped, we make it right. The structure of the project is set up so we both have skin in the outcome, not the hours."]
+        ].each do |q, a| %>
+          <div data-faq-target="item" class="border-b v1-hairline-soft last:border-b-0">
+            <button type="button" data-action="click->faq#toggle" class="w-full flex items-center justify-between gap-6 py-5 text-left">
+              <span class="font-display font-semibold text-cream tracking-tight"><%= q %></span>
+              <svg class="w-4 h-4 text-amber-500 shrink-0 transition-transform" data-faq-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-content" data-faq-target="content"><div><div class="pb-5 text-slate-400 text-sm leading-relaxed pr-10"><%= a %></div></div></div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Contact ─────────────────────────────────────────────────── %>
+  <section id="contact" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <span class="v1-eyebrow text-amber-500">Start a project</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">Tell us what you'd build<br class="hidden md:block">if you could.</h2>
+        <p class="mt-5 text-slate-400 text-lg max-w-xl mx-auto">A short message is enough. We'll reply within a working day to set up a call.</p>
+      </div>
+      <div class="max-w-xl mx-auto v1-form-card rounded-xl p-7 md:p-8">
+        <%= render "contacts/form", contact: Contact.new %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Footer ────────────────────────────────────────────────── %>
+  <footer class="border-t v1-hairline-soft py-9">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
+      <div class="font-display font-semibold tracking-tight">
+        Launch<span class="text-amber-500">Assembly</span>
+      </div>
+      <p class="text-slate-500">© <%= Time.current.year %> Launch Assembly. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>

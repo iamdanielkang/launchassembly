@@ -1,0 +1,23 @@
+app = "launch-assembly"
+primary_region = "syd"
+
+[build]
+
+[deploy]
+  release_command = "./bin/rails db:prepare"
+
+[env]
+  HTTP_PORT = "8080"
+  SOLID_QUEUE_IN_PUMA = "true"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LaunchAssembly" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#F59E0B</item>
+        <item name="colorPrimaryVariant">#D97706</item>
+        <item name="colorOnPrimary">#0F1419</item>
+        <item name="colorSecondary">#F59E0B</item>
+        <item name="colorSecondaryVariant">#D97706</item>
+        <item name="colorOnSecondary">#0F1419</item>
+        <item name="android:statusBarColor">#0F1419</item>
+        <item name="android:navigationBarColor">#0F1419</item>
+        <item name="android:windowBackground">#0F1419</item>
+    </style>
+</resources>

@@ -1,0 +1,103 @@
+<div class="max-w-md">
+  <div class="mb-8">
+    <h1 class="font-display text-2xl font-semibold tracking-tight text-cream">New Invoice</h1>
+    <p class="text-slate-400 text-sm mt-1">For <%= @opportunity.name %></p>
+  </div>
+
+  <%= form_with(url: super_admin_opportunity_invoices_path(@opportunity),
+                method: :post,
+                data: { controller: "invoice-recipients" },
+                class: "space-y-5") do |f| %>
+
+    <%# Recipients %>
+    <div>
+      <label class="block text-sm font-medium text-slate-300 mb-2">
+        Send to
+        <span class="text-slate-500 font-normal">— pick the people who should receive this invoice from Xero. The starred recipient is the primary.</span>
+      </label>
+
+      <input type="hidden" name="invoice[primary_contact_id]" data-invoice-recipients-target="primary">
+
+      <div class="space-y-1.5">
+        <% company_contacts = @opportunity.company.contacts.order(:name) %>
+        <% company_contacts.each do |contact| %>
+          <div data-invoice-recipients-target="row" data-id="<%= contact.id %>"
+               class="flex items-center gap-3 bg-slate-800/50 rounded-lg px-3 py-2 ring-1 ring-white/10">
+            <input type="checkbox"
+                   name="invoice[recipient_contact_ids][]"
+                   value="<%= contact.id %>"
+                   data-invoice-recipients-target="checkbox"
+                   data-id="<%= contact.id %>"
+                   data-action="change->invoice-recipients#toggle"
+                   class="accent-amber-500">
+            <div class="flex-1 min-w-0">
+              <p class="text-cream text-sm truncate"><%= contact.name %></p>
+              <p class="text-slate-500 text-xs truncate"><%= contact.email %></p>
+            </div>
+            <button type="button" data-star data-id="<%= contact.id %>"
+                    data-action="click->invoice-recipients#setPrimary"
+                    class="text-slate-600 text-lg leading-none hover:text-amber-400 transition-colors cursor-pointer"
+                    title="Mark as primary recipient">☆</button>
+          </div>
+        <% end %>
+
+        <% if company_contacts.empty? %>
+          <p class="text-slate-500 text-xs italic px-3 py-2">No contacts on this company yet — add one below.</p>
+        <% end %>
+
+        <%# Inline new-contact row %>
+        <details class="bg-slate-800/30 rounded-lg ring-1 ring-white/[0.06]">
+          <summary class="px-3 py-2 text-sm text-amber-400 hover:text-amber-300 cursor-pointer">+ Add new contact for <%= @opportunity.company.name %></summary>
+          <div data-invoice-recipients-target="row" data-id="new"
+               class="px-3 pb-3 pt-1 space-y-2">
+            <div class="flex items-center gap-3">
+              <button type="button" data-star data-id="new"
+                      data-action="click->invoice-recipients#setPrimary"
+                      class="text-slate-600 text-lg leading-none hover:text-amber-400 transition-colors cursor-pointer"
+                      title="Mark as primary recipient">☆</button>
+              <span class="text-slate-500 text-xs">New contact</span>
+            </div>
+            <%= text_field_tag "invoice[new_contact][name]", nil, placeholder: "Name",
+                data: { invoice_recipients_target: "newName", action: "input->invoice-recipients#newContactInput" },
+                class: "w-full bg-slate-900/50 rounded-lg px-3 py-1.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+            <%= email_field_tag "invoice[new_contact][email]", nil, placeholder: "Email",
+                data: { invoice_recipients_target: "newEmail" },
+                class: "w-full bg-slate-900/50 rounded-lg px-3 py-1.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+            <%= telephone_field_tag "invoice[new_contact][phone]", nil, placeholder: "Phone (optional)",
+                class: "w-full bg-slate-900/50 rounded-lg px-3 py-1.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+            <p class="text-slate-500 text-xs">This contact will be created on the company and used for this invoice.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div>
+      <%= f.label :description, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :description, name: "invoice[description]", placeholder: "e.g. Website Development - Phase 1",
+          class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+
+    <div>
+      <%= f.label :amount, "Amount (AUD, GST-inclusive)", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <div class="relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">$</span>
+        <%= f.number_field :amount, name: "invoice[amount]", step: "0.01", min: "0.01", placeholder: "7000.00",
+            class: "w-full bg-slate-800/50 rounded-lg pl-7 pr-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+      </div>
+      <p class="text-slate-500 text-xs mt-1">Xero auto-calculates the 10% GST component from this total.</p>
+    </div>
+
+    <div>
+      <%= f.label :due_in_days, "Due in (days)", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.number_field :due_in_days, name: "invoice[due_in_days]", value: 7, min: 1, max: 90,
+          class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+
+    <div>
+      <%= f.submit "Create Draft Invoice",
+          class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-6 rounded-lg text-sm transition-colors cursor-pointer" %>
+      <%= link_to "Cancel", super_admin_opportunity_path(@opportunity),
+          class: "ml-3 text-slate-400 hover:text-cream text-sm transition-colors" %>
+    </div>
+  <% end %>
+</div>

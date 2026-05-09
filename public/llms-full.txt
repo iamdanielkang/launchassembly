@@ -1,0 +1,271 @@
+# Launch Assembly
+
+> Custom software for the AI era. Production-grade software, built onshore in Australia by senior engineers using modern AI tools.
+
+Launch Assembly builds custom software for businesses. Senior engineers, fixed prices, real architecture. We work onshore in Australia, on the same hours as our clients, and we price against the new economics of AI-assisted development instead of the old ones.
+
+This file is the long-form, fully-inlined companion to llms.txt. It contains the substantive content of every public page on launchassembly.com.au, intended for LLMs that want the full context in one document.
+
+---
+
+# Home page
+
+URL: https://launchassembly.com.au/
+
+## Hero
+
+Custom software for the AI era. Production-grade software, built onshore by senior engineers using modern AI tools. The economics of custom software just changed, and we price accordingly.
+
+What we build: internal tools, SaaS, customer-facing products, AI features, ops platforms, mobile apps.
+
+## Testimonial
+
+"The speed and quality of delivery was genuinely impressive. I can't recommend Launch Assembly highly enough." Max Gorvel, Founder, Wellplay.
+
+## The insight
+
+Senior engineers ship in days what used to take months.
+
+AI coding tools like Claude Code and Cursor changed what one experienced engineer can get done in a week. That's a step change in cost structure for the same work. Most agencies still bill against the old one.
+
+- 10x productivity gain for senior engineers paired with modern AI coding tools.
+- ~1x change in what most agencies charge for the same work.
+
+## The alternatives
+
+Four ways businesses build software today, each with their own trade-offs.
+
+**Option 1: Onshore agencies.**
+- $100k+ to start.
+- 4 to 6 month timelines.
+- Hourly billing rewards delay.
+
+**Option 2: Offshore dev shops.**
+- Quality is a coin flip.
+- Communication and timezone friction.
+- You inherit the maintenance debt.
+
+**Option 3: Off-the-shelf SaaS.**
+- Never quite fits how you work.
+- Can't be commercialised or resold.
+- Workarounds become the workflow.
+
+**Option 4: Vibe coding it yourself.**
+- Demos that fall over with real users.
+- No architecture, no data model.
+- Unmaintainable past week one.
+
+Each one solves part of the problem. None of them solves all of it. So we built the version that does.
+
+## The Launch Assembly approach
+
+What custom software development should actually look like. A short list of principles we run every project against. If we can't tick all of these, the project isn't worth taking on.
+
+1. **Properly engineered software.** Real architectural decisions, real data modelling, real system design by people who've shipped production software for years. AI just writes the characters of code; the judgment is human.
+2. **Built onshore, in your timezone.** Same hours, same language, same legal jurisdiction. No 14-hour async loops to clarify a button label. No mystery contractor on the other side of the world.
+3. **Prices that reflect the new reality.** If software is an order of magnitude more efficient to build, the price should reflect that. We pass the savings on instead of pocketing them.
+4. **Fixed prices, not hourly.** Priced against the outcome, not the hours. Hourly billing rewards taking longer, which means our incentives shouldn't point opposite to yours.
+5. **Scope that flexes within reason.** Real projects shift. We absorb small changes inside scope without re-quoting every meeting, and we say so up front when something is genuinely a v2 conversation.
+6. **Maintenance that isn't a racket.** Bug fixes after launch are included for a meaningful window. Optional retainers after that, priced reasonably.
+
+## Selected work
+
+Real software, shipped. All live right now.
+
+- **Podseeker** (https://podseeker.co): podcast intelligence SaaS. Scaled to 1000+ users, then sold.
+- **Hooroo.ai** (https://hooroo.ai): AI answering service for home service businesses. Handles calls, books jobs.
+- **ScoutUp.ai** (https://scoutup.ai): AI phone interviews for high-volume recruitment.
+- **CrossChat AI** (https://crosschatai.com): multi-model AI chat platform. Compare LLMs side by side.
+- **Wellplay** (https://wellplay.onrender.com/): marketplace for venues to book and manage live performers.
+
+## Who we build for
+
+If you've got a real problem custom software can solve, we should talk.
+
+- **Operators stuck on SaaS that almost fits.** You're paying for tools that don't quite match how your team works. The workarounds have become the workflow. We build the version that fits.
+- **Founders shipping a product to customers.** You've got a niche, a market, an idea. You need something real in production. Real architecture, real auth, real billing. Not a demo.
+- **Teams drowning in manual workflows.** Spreadsheets, copy-paste between systems, the same form filled in three times. We replace the manual layer with software that runs itself.
+- **Companies replacing legacy software.** Old internal tools held together by one person who left. We rebuild it properly, migrate the data, and hand it back maintainable.
+
+## The process
+
+How we run a project from kickoff to launch.
+
+1. **Discovery.** A real conversation about what you're trying to do, who it's for, and what success looks like. No pressure to commit. We'll tell you if we're not the right fit.
+2. **Proposal.** A detailed scope with a fixed price. You see exactly what you're getting before you sign anything. Deposit kicks the project off.
+3. **Build and deploy.** We build in the open, on a live URL. Push regularly. You can poke at it as it takes shape, not just review a wireframe and wait.
+4. **Feedback and revision.** Real software in front of real users surfaces things wireframes never could. We iterate against actual usage, not hypothetical specs.
+5. **Launch and handover.** Final deploy, documentation, credentials, walkthrough with your team. Bug fixes covered for a meaningful window. Optional retainer if you want ongoing work.
+
+## After launch
+
+What happens once it's live. Most agencies disappear at handover, or charge a fortune to come back. We don't run it that way.
+
+- **Bug fixes included.** If something we built breaks, we fix it. Built into every project, not a separate line item.
+- **Optional retainers.** Ongoing improvements, small features, monitoring. Priced honestly, cancellable any time.
+- **Extensions and v2s.** Most clients come back to add more. Same team, same codebase, no onboarding tax to start the next phase.
+
+## A note from the founder
+
+Hi, I'm Simon. I've spent years building, launching, and scaling software. My own products, plus other people's. Coaching founders at accelerators, shipping tools used by thousands.
+
+The best software is built around how you actually work, not the other way around. Too many businesses pay for SaaS that almost fits, or lose hours every week to manual processes that should be automated.
+
+Launch Assembly exists because the tools changed and most of the industry hasn't caught up yet. We build software that fits your business properly. Onshore, fixed scope, real engineering.
+
+## FAQ
+
+**What kinds of projects do you take on?**
+Internal tools, ops platforms, SaaS replacements, customer-facing products, AI features, mobile apps via Hotwire Native. Most projects fall somewhere in the range a small team could realistically use or ship to customers. If it needs hundreds of engineers and three years, that's not us.
+
+**How is this different from a normal agency?**
+Most agencies haven't restructured around modern AI tooling, so they price like it's still 2022. We're built around it. That changes what's possible inside a fixed scope and a fixed price.
+
+**How is this different from offshore?**
+Same timezone, same language, same legal jurisdiction. Senior engineers on the actual build, not coordinating contractors who are coordinating other contractors. The work doesn't get translated through three layers before it lands.
+
+**What technology do you build with?**
+Ruby on Rails, Hotwire, Tailwind, PostgreSQL, deployed on Fly.io. Mobile via Hotwire Native (one codebase, real native apps for iOS and Android). AI features via the Anthropic API. Battle-tested stack we know inside out, which is part of how we move fast.
+
+**Will it integrate with our existing tools?**
+Yes. CRM, accounting, email, payments, internal APIs, whatever you're already using. We confirm integration scope in the proposal so there are no surprises.
+
+**What if our requirements shift mid-build?**
+Small changes inside scope are absorbed without re-quoting every meeting. Significant new work is flagged as a v2 conversation up front so you can decide what's worth doing now versus later. Either way, no hourly drift.
+
+**Do you do mobile apps?**
+Yes, via Hotwire Native. One Rails codebase wrapped in thin native iOS and Android shells. Real native behaviour (push, camera, GPS, native transitions) without the cost or duplication of two separate native codebases.
+
+**What happens after launch?**
+Bug fixes for what we built are included. Optional retainers for ongoing improvements, monitoring, and small features. You can also just walk away with everything we built and run it yourself.
+
+**What if I'm not satisfied?**
+We iterate until you are. If we genuinely can't deliver what was scoped, we make it right. The structure of the project is set up so we both have skin in the outcome, not the hours.
+
+---
+
+# AI automation page
+
+URL: https://launchassembly.com.au/ai
+
+## Hero
+
+AI built into your business.
+
+We find the biggest bottlenecks in your business and build custom AI solutions to eliminate them. Less manual work, fewer errors, faster results.
+
+## The problem
+
+You know AI matters. You just don't know where to start.
+
+Every business knows AI is changing the game. But knowing it matters and actually making it work for you are two very different things.
+
+- **Overwhelmed by options.** Every week there's a new tool, a new platform, a new pitch. Hard to know what's real and what's hype.
+- **Off-the-shelf doesn't fit.** You've tried the generic tools. They almost work. But "almost" means your team still ends up doing it manually.
+- **No clear roadmap.** You know there's opportunity, but nobody's mapped it to your specific workflows and operations.
+- **Competitors are moving.** While you're evaluating, others are implementing. The longer you wait, the wider the gap gets.
+
+You don't need more research. You need someone who can look at your business and tell you exactly where AI fits.
+
+## How we build your AI solution
+
+We don't sell generic AI tools. We find where AI will have the biggest impact in your business and build a solution around that.
+
+1. **Discovery and audit.** We map your workflows and identify the highest-ROI automation targets. Where are the bottlenecks? What's eating the most time? We find the low-hanging fruit and the big wins.
+2. **Solution design.** We design exactly how AI will fit into your existing processes. We augment what's working and automate what isn't. You'll see the plan before we write a line of code.
+3. **Build and integrate.** We build your custom AI solution and integrate it with the tools you already use. Real testing with real data so you can see it working before it goes live.
+4. **Deploy and iterate.** Go live, monitor performance, and improve over time. AI gets better with feedback, and we're there to tune it as your needs evolve.
+
+First results in weeks, not months. Most projects go live within 2 weeks of kickoff.
+
+## What you get
+
+Everything you need to go from "AI sounds great" to AI actually working in your business.
+
+**Workflow audit.**
+We map your workflows and show you exactly where AI fits. You'll know the highest-impact opportunities before we write a line of code.
+- Workflow mapping and analysis.
+- ROI-ranked opportunities.
+- Clear implementation roadmap.
+
+**Custom-built AI solution.**
+Built around your processes, not the other way around. Production-grade software that actually solves your specific problem.
+- Tailored to your exact workflow.
+- Integrates with your existing tools.
+- You own the code, no lock-in.
+
+**Training and support.**
+AI is only useful if your team actually uses it. We make sure everyone's confident and productive from day one.
+- Team onboarding and training.
+- Documentation and user guides.
+- Ongoing support options.
+
+All included in the fixed project fee. No hidden costs, no surprises.
+
+## AI products we've built
+
+- **Hooroo.ai** (https://hooroo.ai): an AI answering service for home service businesses. Handles calls, books jobs.
+- **ScoutUp.ai** (https://scoutup.ai): AI phone interviews for high-volume recruitment. Consistent, unbiased candidate screening.
+- **CrossChat AI** (https://crosschatai.com): multi-model AI chat platform for comparing responses across leading LLMs simultaneously.
+
+## About Simon
+
+I've spent years building, launching, and scaling software products, my own and for others. From coaching founders at accelerators to shipping tools used by thousands.
+
+AI isn't just a buzzword to me. I've built multiple AI-powered products from the ground up. I know what works, what doesn't, and where AI genuinely adds value versus where it's just hype.
+
+Most businesses don't need a massive AI overhaul. They need someone who can look at how they work, find the right opportunities, and build something that actually helps. That's what I do.
+
+## AI page FAQ
+
+**What kind of processes can AI automate?**
+Almost any repetitive, rules-based, or data-heavy task. Common examples include data entry and processing, customer follow-ups, report generation, document handling, scheduling, and quality checks. If your team does it the same way every time, AI can probably handle it.
+
+**Will AI automation integrate with our existing tools?**
+Yes. We build AI solutions that plug into the tools you already use, including your CRM, accounting software, email platform, spreadsheets, or internal systems. No need to replace what's working.
+
+**How long does it take to build an AI automation solution?**
+Most AI automation projects are delivered within 2 weeks. The exact timeline depends on complexity, but we move fast. You'll see progress within days, not months.
+
+**Do we need technical knowledge to use AI automation?**
+Not at all. We build solutions your team can use without any technical background. We also provide training and documentation so everyone is confident from day one.
+
+**How much does AI automation cost?**
+Every project is different, but most AI automation solutions start from $5,000 AUD. We'll scope your specific needs on a discovery call and give you a fixed price, no surprises.
+
+**What if the AI makes mistakes?**
+We build in safeguards, validation checks, and human-in-the-loop workflows where appropriate. AI handles the heavy lifting, but critical decisions can still require human approval. We design for reliability first.
+
+**Do we own the solution?**
+Yes, 100%. Once the project is complete and paid for, you own the code outright. You can host it wherever you like, modify it, or hand it to another developer down the line. No lock-in, no licensing fees.
+
+---
+
+# Blog
+
+URL: https://launchassembly.com.au/blog
+
+Insights on custom software development, AI automation, and building better business tools. From the Launch Assembly team.
+
+For the latest posts, see https://launchassembly.com.au/blog. Each post lives at https://launchassembly.com.au/blog/<slug>.
+
+---
+
+# Stack and operating details
+
+- Backend: Ruby on Rails (latest stable major).
+- Frontend: Hotwire (Turbo + Stimulus), Tailwind CSS.
+- Database: PostgreSQL.
+- Background jobs, cache, and Action Cable: Solid Queue, Solid Cache, Solid Cable, all running inside the main PostgreSQL database.
+- Hosting: Fly.io, Australian region for Australian clients.
+- Object storage: Tigris (S3-compatible) wired to Active Storage.
+- Auth: Devise.
+- Email: Resend for transactional email.
+- Payments: Stripe (Hosted Checkout, Customer Portal, Connect for marketplace cases).
+- AI: Anthropic API (Claude) with prompt caching.
+- Mobile: Hotwire Native, with a single Rails codebase wrapped in thin iOS and Android shells. APNs for iOS push, Firebase Cloud Messaging for Android push.
+
+# Contact
+
+- Website: https://launchassembly.com.au
+- Email: simon@launchassembly.com.au

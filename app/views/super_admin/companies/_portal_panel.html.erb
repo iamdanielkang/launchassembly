@@ -1,0 +1,35 @@
+<%# Renders the Client Portal tile.
+
+  Locals:
+    company — Company or nil. nil means the surrounding record (contact / opp)
+              isn't attached to a company yet.
+%>
+
+<div class="card rounded-xl p-5">
+  <p class="text-slate-400 text-xs uppercase tracking-wide mb-1 truncate">Client Portal</p>
+
+  <% if company.nil? %>
+    <p class="text-slate-500 text-xs">Attach a company to enable the portal.</p>
+
+  <% elsif company.portal_enabled? %>
+    <div class="flex items-center gap-2">
+      <span class="text-emerald-400 text-sm">Active</span>
+      <span class="text-slate-600 text-xs">·</span>
+      <%= link_to company.name, super_admin_company_path(company),
+          class: "text-slate-400 hover:text-cream text-xs transition-colors" %>
+    </div>
+    <div class="mt-2" data-controller="clipboard">
+      <div class="flex items-center gap-2">
+        <code class="text-slate-400 text-xs truncate flex-1 min-w-0"><%= portal_root_url(token: company.portal_token) %></code>
+        <button data-action="click->clipboard#copy"
+            data-clipboard-text="<%= portal_root_url(token: company.portal_token) %>"
+            class="text-slate-500 hover:text-amber-500 text-xs transition-colors cursor-pointer shrink-0">copy</button>
+      </div>
+    </div>
+
+  <% else %>
+    <%= button_to "Create Portal", create_portal_super_admin_company_path(company), method: :post,
+        class: "text-amber-500 hover:text-amber-400 text-sm transition-colors cursor-pointer bg-transparent border-0 p-0" %>
+    <p class="text-slate-500 text-xs mt-1">For <%= link_to company.name, super_admin_company_path(company), class: "text-slate-400 hover:text-cream transition-colors" %></p>
+  <% end %>
+</div>

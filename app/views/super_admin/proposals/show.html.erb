@@ -1,0 +1,47 @@
+<div data-controller="proposal-theme" class="max-w-4xl mx-auto">
+  <div class="mb-2">
+    <%= link_to "← #{@opportunity.name}", super_admin_opportunity_path(@opportunity),
+        class: "text-slate-400 hover:text-cream text-sm transition-colors" %>
+  </div>
+
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="font-display text-2xl font-semibold tracking-tight text-cream"><%= @proposal.title %></h1>
+    <div class="flex gap-2">
+      <%= link_to "Download PDF", download_super_admin_opportunity_proposal_path(@opportunity, @proposal),
+          class: "bg-slate-800 hover:bg-slate-700 text-cream py-2 px-3 rounded-lg text-sm transition-colors ring-1 ring-white/10" %>
+      <button data-action="proposal-theme#toggle"
+              class="bg-slate-800 hover:bg-slate-700 text-cream py-2 px-3 rounded-lg text-sm transition-colors ring-1 ring-white/10"
+              title="Toggle light/dark mode">
+        <span data-proposal-theme-target="icon"></span>
+      </button>
+      <% unless @proposal.accepted? %>
+        <%= link_to "Edit", edit_super_admin_opportunity_proposal_path(@opportunity, @proposal),
+            class: "bg-slate-800 hover:bg-slate-700 text-cream py-2 px-3 rounded-lg text-sm transition-colors ring-1 ring-white/10" %>
+      <% end %>
+
+      <% if @proposal.accepted? %>
+        <span class="bg-emerald-500/20 text-emerald-300 py-2 px-4 rounded-lg text-sm border border-emerald-500/30">
+          Accepted <%= @proposal.accepted_at&.strftime("%d %b %Y") %>
+          <% if @proposal.accepted_by.present? %>
+            <span class="text-emerald-400/80 text-xs">by <%= @proposal.accepted_by.humanize %></span>
+          <% end %>
+        </span>
+      <% elsif @proposal.shared? %>
+        <span class="bg-amber-500/10 text-amber-400 py-2 px-4 rounded-lg text-sm border border-amber-500/20">
+          Shared <%= @proposal.shared_at&.strftime("%d %b %Y") %>
+        </span>
+        <%= link_to "Mark Accepted", accept_super_admin_opportunity_proposal_path(@opportunity, @proposal),
+            data: { turbo_method: :post, turbo_confirm: "Mark this proposal as accepted? The opportunity will move to Won." },
+            class: "bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors" %>
+      <% else %>
+        <%= link_to "Share with Client", share_super_admin_opportunity_proposal_path(@opportunity, @proposal),
+            data: { turbo_method: :post, turbo_confirm: "Share this proposal with the client?" },
+            class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card rounded-xl p-10 transition-colors duration-200">
+    <%= render_markdown(@proposal.body) %>
+  </div>
+</div>

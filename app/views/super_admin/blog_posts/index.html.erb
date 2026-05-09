@@ -1,0 +1,56 @@
+<div class="flex items-center justify-between mb-8">
+  <div>
+    <h1 class="font-display text-2xl font-semibold tracking-tight text-cream">Blog Posts</h1>
+    <p class="text-slate-400 text-sm mt-1"><%= @blog_posts.count %> total</p>
+  </div>
+  <%= link_to "New Post", new_super_admin_blog_post_path,
+      class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors" %>
+</div>
+
+<div class="bg-slate-900/50 rounded-xl overflow-hidden overflow-x-auto ring-1 ring-white/[0.06]">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-white/[0.06] text-slate-400 text-left">
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Title</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Status</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Date</th>
+        <th class="px-5 py-3.5 font-medium"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @blog_posts.each do |post| %>
+        <tr class="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors cursor-pointer"
+            onclick="Turbo.visit('<%= super_admin_blog_post_path(post) %>')">
+          <td class="px-5 py-3.5">
+            <p class="text-cream font-medium"><%= post.title %></p>
+            <p class="text-slate-500 text-xs mt-0.5">/blog/<%= post.slug %></p>
+          </td>
+          <td class="px-5 py-3.5">
+            <% if post.published? %>
+              <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400">Published</span>
+            <% else %>
+              <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-slate-500/10 text-slate-400">Draft</span>
+            <% end %>
+          </td>
+          <td class="px-5 py-3.5 text-slate-500 whitespace-nowrap">
+            <% if post.published? %>
+              <%= post.published_at.strftime("%d %b %Y") %>
+            <% else %>
+              <%= post.created_at.strftime("%d %b %Y") %>
+            <% end %>
+          </td>
+          <td class="px-5 py-3.5 text-right" onclick="event.stopPropagation()">
+            <%= link_to "Edit", edit_super_admin_blog_post_path(post),
+                class: "text-slate-400 hover:text-cream text-xs transition-colors" %>
+          </td>
+        </tr>
+      <% end %>
+
+      <% if @blog_posts.empty? %>
+        <tr>
+          <td colspan="4" class="px-5 py-8 text-center text-slate-500">No blog posts yet.</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

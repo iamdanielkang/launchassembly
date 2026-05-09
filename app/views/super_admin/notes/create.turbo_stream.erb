@@ -1,0 +1,14 @@
+<%# Prepend the new note to the list of every entity it's attached to. %>
+<% [@note.contact, @note.company, @note.opportunity].compact.each do |entity| %>
+  <%= turbo_stream.prepend "notes_list_#{ActionView::RecordIdentifier.dom_id(entity)}" do %>
+    <%= render partial: "super_admin/notes/note", locals: { note: @note } %>
+  <% end %>
+<% end %>
+
+<%# Update the contact's notes-count indicator on the index page if it's loaded. %>
+<% if @note.contact %>
+  <% @note.contact.notes.reload %>
+  <%= turbo_stream.replace "notes_indicator_#{@note.contact.id}" do %>
+    <%= render partial: "super_admin/contacts/notes_indicator", locals: { contact: @note.contact } %>
+  <% end %>
+<% end %>

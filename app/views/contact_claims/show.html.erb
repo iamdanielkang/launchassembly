@@ -1,0 +1,41 @@
+<% content_for :title, "Contact claimed" %>
+
+<div class="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12">
+  <div class="max-w-md w-full bg-white rounded-lg shadow p-8 text-center">
+    <div class="mb-6">
+      <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-green-100 text-green-600 text-2xl font-bold">&#10003;</div>
+    </div>
+
+    <% if @already_claimed %>
+      <h1 class="text-xl font-semibold text-gray-900 mb-2">Already claimed</h1>
+      <p class="text-gray-600 mb-6">
+        <strong><%= @contact.name %></strong> was claimed on
+        <%= @contact.claimed_at.strftime("%-d %b at %-I:%M %p") %>. The auto follow-up
+        was suppressed.
+      </p>
+    <% else %>
+      <h1 class="text-xl font-semibold text-gray-900 mb-2">Got it</h1>
+      <p class="text-gray-600 mb-6">
+        You'll handle <strong><%= @contact.name %></strong>. The auto follow-up
+        won't be sent.
+      </p>
+    <% end %>
+
+    <div class="space-y-2 text-sm">
+      <p>
+        <a href="<%= "tel:#{@contact.phone}" if @contact.phone.present? %>" class="text-blue-600 hover:underline">
+          <%= @contact.phone %>
+        </a>
+        <% if @contact.phone.present? && @contact.email.present? %>&middot;<% end %>
+        <a href="mailto:<%= @contact.email %>" class="text-blue-600 hover:underline">
+          <%= @contact.email %>
+        </a>
+      </p>
+      <% if user_signed_in? && current_user.try(:super_admin?) %>
+        <p class="pt-4">
+          <%= link_to "Open in CRM", super_admin_contact_path(@contact), class: "inline-block bg-gray-900 text-white px-4 py-2 rounded font-medium hover:bg-gray-700" %>
+        </p>
+      <% end %>
+    </div>
+  </div>
+</div>

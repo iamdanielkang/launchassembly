@@ -1,0 +1,130 @@
+<div class="flex items-center justify-between mb-4">
+  <div>
+    <h1 class="font-display text-2xl font-semibold tracking-tight text-cream">Contacts</h1>
+    <p class="text-slate-400 text-sm mt-1"><%= @contacts.count %> total</p>
+  </div>
+  <%= link_to "Add Contact", new_super_admin_contact_path,
+      class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors" %>
+</div>
+
+<%# Xero connection status %>
+<div class="mb-6 bg-slate-900/50 rounded-lg px-4 py-3 flex items-center justify-between ring-1 ring-white/[0.06]">
+  <% if (xero = XeroConnection.current) %>
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+      <span class="text-cream text-sm">Xero connected — <span class="text-slate-400"><%= xero.tenant_name %></span></span>
+    </div>
+    <%= button_to "Disconnect", super_admin_xero_connection_path,
+        method: :delete,
+        data: { turbo_confirm: "Disconnect from Xero?" },
+        class: "text-red-400 hover:text-red-300 text-xs transition-colors cursor-pointer bg-transparent border-0 p-0" %>
+  <% else %>
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-slate-500"></span>
+      <span class="text-slate-400 text-sm">Xero not connected — invoicing is disabled</span>
+    </div>
+    <% if Xero.configured? %>
+      <%= link_to "Connect Xero", new_super_admin_xero_connection_path,
+          class: "text-amber-500 hover:text-amber-400 text-sm transition-colors" %>
+    <% else %>
+      <span class="text-slate-500 text-xs">Set XERO_CLIENT_ID, XERO_CLIENT_SECRET, XERO_REDIRECT_URI</span>
+    <% end %>
+  <% end %>
+</div>
+
+<%# Quick nav %>
+<div class="flex gap-3 mb-6 text-sm">
+  <%= link_to "All Companies →", super_admin_companies_path, class: "text-amber-500 hover:text-amber-400 transition-colors" %>
+  <%= link_to "All Opportunities →", super_admin_opportunities_path, class: "text-amber-500 hover:text-amber-400 transition-colors" %>
+</div>
+
+<%# Active / archived filter %>
+<div class="flex gap-2 mb-6 overflow-x-auto flex-nowrap pb-1">
+  <%= link_to "Active", super_admin_contacts_path,
+      class: "px-3 py-1 rounded-full text-xs font-medium transition-colors shrink-0 whitespace-nowrap #{params[:filter].blank? ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-cream'}" %>
+  <%= link_to "Archived", super_admin_contacts_path(filter: "archived"),
+      class: "px-3 py-1 rounded-full text-xs font-medium transition-colors shrink-0 whitespace-nowrap #{params[:filter] == 'archived' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-cream'}" %>
+</div>
+
+<div class="bg-slate-900/50 rounded-xl overflow-hidden overflow-x-auto ring-1 ring-white/[0.06] max-w-[calc(100vw-2rem)]">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-white/[0.06] text-slate-400 text-left">
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Name</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Company</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Description</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Status</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Score</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Notes</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Opps</th>
+        <th class="px-5 py-3.5 font-medium whitespace-nowrap">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @contacts.each do |contact| %>
+        <tr class="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors cursor-pointer"
+            onclick="Turbo.visit('<%= super_admin_contact_path(contact) %>')">
+          <td class="px-5 py-3.5">
+            <div>
+              <p class="text-cream font-medium"><%= contact.name %></p>
+              <p class="text-slate-500 text-xs"><%= contact.email %></p>
+              <% if contact.phone.present? %>
+                <p class="text-slate-500 text-xs"><%= contact.phone %></p>
+              <% end %>
+            </div>
+          </td>
+          <td class="px-5 py-3.5 text-slate-400">
+            <% if contact.company %>
+              <%= link_to contact.company.name, super_admin_company_path(contact.company),
+                  onclick: "event.stopPropagation()",
+                  class: "text-amber-500 hover:text-amber-400 transition-colors" %>
+            <% else %>
+              <span class="text-slate-600">—</span>
+            <% end %>
+          </td>
+          <td class="px-5 py-3.5 text-slate-400 text-xs max-w-xs">
+            <p class="line-clamp-2 leading-relaxed"><%= truncate(contact.project_description, length: 120) %></p>
+          </td>
+          <td class="px-5 py-3.5">
+            <%= render partial: "super_admin/contacts/status_badge", locals: { contact: contact } %>
+          </td>
+          <td class="px-5 py-3.5">
+            <%= render partial: "super_admin/contacts/score_badge", locals: { contact: contact } %>
+          </td>
+          <td class="px-5 py-3.5" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-2">
+              <%= render partial: "super_admin/contacts/notes_indicator", locals: { contact: contact } %>
+              <%= link_to notes_panel_super_admin_contact_path(contact),
+                  data: { turbo_frame: "notes_panel_frame", action: "click->notes-panel#open" },
+                  class: "text-slate-500 hover:text-amber-400 transition-colors cursor-pointer",
+                  title: "Add note" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+                </svg>
+              <% end %>
+            </div>
+          </td>
+          <td class="px-5 py-3.5 text-slate-400 text-xs tabular-nums"><%= contact.opportunities.size %></td>
+          <td class="px-5 py-3.5 text-slate-500 whitespace-nowrap tabular-nums"><%= contact.created_at.strftime("%d %b %Y") %></td>
+        </tr>
+      <% end %>
+
+      <% if @contacts.empty? %>
+        <tr>
+          <td colspan="8" class="px-5 py-8 text-center text-slate-500">No contacts yet.</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%# Shared notes slide-out panel (populated on demand via Turbo Frame) %>
+<div data-controller="notes-panel">
+  <div data-notes-panel-target="overlay"
+       data-action="click->notes-panel#close"
+       class="hidden fixed inset-0 bg-black/50 z-40"></div>
+  <div data-notes-panel-target="panel"
+       class="fixed top-0 right-0 h-full w-96 hotwire-native:w-full bg-slate-900 border-l border-white/[0.06] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+    <%= turbo_frame_tag "notes_panel_frame", class: "flex flex-col flex-1 min-h-0" %>
+  </div>
+</div>

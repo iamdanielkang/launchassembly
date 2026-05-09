@@ -1,0 +1,15 @@
+Hi,
+
+<%= @contact.project_description %>
+
+Thanks,
+<%= @contact.name %>
+<% if @contact.phone.present? || @contact.email.present? %>
+
+---
+<% if @contact.phone.present? %>Phone: <%= @contact.phone %>
+<% end %><% if @contact.email.present? %>Email: <%= @contact.email %><% end %>
+<% end %>
+<% if @contact.try(:source).present? && @contact.source != "home" %>
+Source: <%= @contact.source %> landing page
+<% end %>

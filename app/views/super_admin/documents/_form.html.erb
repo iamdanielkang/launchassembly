@@ -1,0 +1,52 @@
+<%= form_with(model: @document,
+    url: @document.persisted? ? super_admin_opportunity_document_path(@opportunity, @document) : super_admin_opportunity_documents_path(@opportunity),
+    method: @document.persisted? ? :patch : :post,
+    data: { controller: "markdown-image-upload" }) do |f| %>
+
+  <% if @document.errors.any? %>
+    <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm mb-6">
+      <% @document.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="mb-6">
+    <%= f.label :title, class: "block text-slate-400 text-xs uppercase tracking-wide mb-2" %>
+    <%= f.text_field :title, placeholder: "Document title...",
+        class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+  </div>
+
+  <div class="mb-6">
+    <label class="flex items-start gap-3 cursor-pointer">
+      <%= f.check_box :requires_signature,
+          class: "mt-1 rounded border-slate-600 bg-slate-800 text-amber-500 focus:ring-amber-500/50" %>
+      <span>
+        <span class="block text-cream text-sm">Requires signature</span>
+        <span class="block text-slate-500 text-xs mt-0.5">Turn off for reference docs (e.g. "Accounts you'll need to set up") that the client just needs to read.</span>
+      </span>
+    </label>
+  </div>
+
+  <div class="mb-6" data-controller="proposal-preview" data-proposal-preview-url-value="<%= preview_super_admin_opportunity_documents_path(@opportunity) %>">
+    <div class="flex items-center justify-between mb-2">
+      <%= f.label :body, "Document Content (Markdown)", class: "block text-slate-400 text-xs uppercase tracking-wide" %>
+      <button type="button" data-action="click->proposal-preview#show" data-proposal-preview-target="previewButton"
+          class="text-amber-500 hover:text-amber-400 text-xs transition-colors cursor-pointer">Preview</button>
+      <button type="button" data-action="click->proposal-preview#hide" data-proposal-preview-target="editButton"
+          class="text-amber-500 hover:text-amber-400 text-xs transition-colors cursor-pointer hidden">Edit</button>
+    </div>
+    <%= f.text_area :body, rows: 25, placeholder: "Write your document in Markdown...",
+        data: { markdown_image_upload_target: "textarea", proposal_preview_target: "textarea" },
+        class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm font-mono ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors resize-y" %>
+    <div data-proposal-preview-target="preview" class="hidden w-full card rounded-xl p-6 min-h-[400px]"></div>
+    <p class="text-amber-400 text-xs mt-1" data-markdown-image-upload-target="status"></p>
+    <p class="text-slate-600 text-xs mt-1">Paste or drag images directly into the editor. Supports Markdown formatting.</p>
+  </div>
+
+  <div class="flex gap-3">
+    <%= f.submit class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors cursor-pointer" %>
+    <%= link_to "Cancel", super_admin_opportunity_path(@opportunity),
+        class: "bg-slate-800 hover:bg-slate-700 text-cream py-2 px-3 rounded-lg text-sm transition-colors ring-1 ring-white/10" %>
+  </div>
+<% end %>

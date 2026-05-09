@@ -1,0 +1,104 @@
+<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8">
+  <div>
+    <div class="mb-1">
+      <%= link_to "← Companies", super_admin_companies_path, class: "text-slate-400 hover:text-cream text-sm transition-colors" %>
+    </div>
+    <h1 class="font-display text-2xl font-semibold tracking-tight text-cream"><%= @company.name %></h1>
+    <p class="text-slate-400 text-sm mt-1">
+      <% if @company.domain.present? %><%= @company.domain %><% end %>
+      <% if @company.abn.present? %> · ABN <%= @company.abn %><% end %>
+    </p>
+  </div>
+  <div class="flex gap-2 flex-wrap">
+    <%= link_to "Edit", edit_super_admin_company_path(@company),
+        class: "bg-slate-800 hover:bg-slate-700 text-cream py-2 px-3 rounded-lg text-sm transition-colors ring-1 ring-white/10" %>
+    <%= link_to "+ Opportunity", new_super_admin_company_opportunity_path(@company),
+        class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors" %>
+    <%= link_to "Delete", super_admin_company_path(@company), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+        class: "bg-red-500/10 hover:bg-red-500/20 text-red-400 py-2 px-4 rounded-lg text-sm transition-colors border border-red-500/20" %>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="card rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase tracking-wide mb-1 truncate">Contacts</p>
+    <p class="text-cream text-2xl font-semibold tabular-nums"><%= @contacts.size %></p>
+  </div>
+  <div class="card rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase tracking-wide mb-1 truncate">Opportunities</p>
+    <p class="text-cream text-2xl font-semibold tabular-nums"><%= @opportunities.size %></p>
+  </div>
+  <div class="card rounded-xl p-5">
+    <p class="text-slate-400 text-xs uppercase tracking-wide mb-1 truncate">Lifetime billed</p>
+    <p class="text-cream text-2xl font-semibold tabular-nums">$<%= number_with_precision(@lifetime_billed_cents / 100.0, precision: 0, delimiter: ",") %></p>
+  </div>
+  <%= render "super_admin/companies/portal_panel", company: @company %>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+  <%# Notes %>
+  <div>
+    <h3 class="font-display text-lg font-semibold text-cream mb-4">Notes</h3>
+    <%= render "super_admin/notes/form", note: Note.new, attachable: @company %>
+    <div id="notes_list_<%= dom_id(@company) %>" class="space-y-3 mt-4">
+      <% @notes.each do |note| %>
+        <%= render "super_admin/notes/note", note: note %>
+      <% end %>
+      <% if @notes.empty? %>
+        <p class="text-slate-500 text-sm">No notes yet.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div>
+    <h3 class="font-display text-lg font-semibold text-cream mb-4">Contacts</h3>
+    <div class="space-y-2">
+      <% @contacts.each do |contact| %>
+        <%= link_to super_admin_contact_path(contact),
+            class: "block bg-slate-900/50 rounded-lg p-3 ring-1 ring-white/[0.06] hover:ring-amber-500/20 transition-all" do %>
+          <p class="text-cream text-sm font-medium"><%= contact.name %></p>
+          <p class="text-slate-500 text-xs"><%= contact.email %></p>
+        <% end %>
+      <% end %>
+      <% if @contacts.empty? %>
+        <p class="text-slate-500 text-sm">No contacts attached.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="font-display text-lg font-semibold text-cream mb-4">Opportunities</h3>
+    <div class="space-y-2">
+      <% @opportunities.each do |opp| %>
+        <%= link_to super_admin_opportunity_path(opp),
+            class: "block bg-slate-900/50 rounded-lg p-3 ring-1 ring-white/[0.06] hover:ring-amber-500/20 transition-all" do %>
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-cream text-sm font-medium truncate"><%= opp.name %></p>
+              <p class="text-slate-500 text-xs">
+                <% if opp.contact %><%= opp.contact.name %> · <% end %>
+                Updated <%= opp.updated_at.strftime("%d %b %Y") %>
+              </p>
+            </div>
+            <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium shrink-0
+              <%= case opp.stage
+                  when "won"  then "bg-emerald-500/20 text-emerald-300"
+                  when "lost" then "bg-red-500/10 text-red-400"
+                  else "bg-slate-800 text-slate-300"
+                  end %>">
+              <%= opp.stage.humanize %>
+            </span>
+          </div>
+        <% end %>
+      <% end %>
+      <% if @opportunities.empty? %>
+        <p class="text-slate-500 text-sm">No opportunities yet.</p>
+      <% end %>
+    </div>
+  </div>
+</div>

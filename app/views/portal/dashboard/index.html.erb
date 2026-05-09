@@ -1,0 +1,125 @@
+<div class="mb-8">
+  <h1 class="font-display text-2xl font-bold text-cream">Welcome, <%= current_company.name %></h1>
+  <p class="text-slate-400 text-sm mt-1">Here's an overview of your work with Launch Assembly.</p>
+</div>
+
+<% visible_opportunities = @opportunities.reject { |o| o.stage == "lost" }.select do |opp|
+  opp.proposals.any? { |p| p.status.in?(%w[shared accepted]) } ||
+  opp.invoices.any?  { |i| i.status.in?(%w[open paid void payment_failed]) } ||
+  opp.documents.any? { |d| d.status.in?(%w[shared signed]) }
+end %>
+
+<% if visible_opportunities.any? %>
+  <div class="space-y-6">
+    <% visible_opportunities.each do |opp| %>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <%# Opportunity header %>
+        <div class="px-5 py-4 border-b border-slate-800">
+          <h2 class="font-display text-lg font-bold text-cream"><%= opp.name %></h2>
+        </div>
+
+        <%# Sections within the opportunity %>
+        <div class="divide-y divide-slate-800">
+          <%# Proposals %>
+          <% opp_proposals = opp.proposals.select { |p| p.status.in?(%w[shared accepted]) }.sort_by { |p| p.shared_at || p.updated_at }.reverse %>
+          <% if opp_proposals.any? %>
+            <div class="px-5 py-4">
+              <h3 class="text-slate-400 text-xs uppercase tracking-wide mb-3">Proposals</h3>
+              <div class="space-y-2">
+                <% opp_proposals.each do |proposal| %>
+                  <div class="bg-slate-800/50 rounded-lg p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="text-cream text-sm font-medium truncate"><%= proposal.title %></p>
+                      <p class="text-slate-500 text-xs">
+                        <% if proposal.accepted? %>
+                          Accepted <%= proposal.accepted_at&.strftime("%d %b %Y") %>
+                        <% else %>
+                          Shared <%= proposal.shared_at&.strftime("%d %b %Y") %>
+                        <% end %>
+                      </p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                      <% if proposal.accepted? %>
+                        <span class="bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded text-xs font-medium">Accepted</span>
+                      <% end %>
+                      <%= link_to "View", portal_proposal_path(proposal),
+                          class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors" %>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+
+          <%# Invoices %>
+          <% opp_invoices = opp.invoices.reject { |i| i.status.in?(%w[draft]) }.sort_by(&:created_at).reverse %>
+          <% if opp_invoices.any? %>
+            <div class="px-5 py-4">
+              <h3 class="text-slate-400 text-xs uppercase tracking-wide mb-3">Invoices</h3>
+              <div class="space-y-2">
+                <% opp_invoices.each do |invoice| %>
+                  <div class="bg-slate-800/50 rounded-lg p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="text-cream text-sm truncate"><%= invoice.description %></p>
+                      <p class="text-slate-500 text-xs">
+                        $<%= number_with_precision(invoice.amount_dollars, precision: 2) %> AUD ·
+                        <%= invoice.status.capitalize %>
+                        <% if invoice.paid_at %> · Paid <%= invoice.paid_at.strftime("%d %b %Y") %><% end %>
+                      </p>
+                    </div>
+                    <div class="shrink-0">
+                      <% if invoice.status == "open" && invoice.hosted_url.present? %>
+                        <%= link_to "Pay Now", invoice.hosted_url, target: "_blank",
+                            class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors" %>
+                      <% elsif invoice.paid? %>
+                        <span class="text-emerald-400 text-xs font-medium">Paid</span>
+                      <% elsif invoice.void? %>
+                        <span class="text-red-400 text-xs">Void</span>
+                      <% end %>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+
+          <%# Documents %>
+          <% opp_documents = opp.documents.select { |d| d.status.in?(%w[shared signed]) }.sort_by(&:created_at).reverse %>
+          <% if opp_documents.any? %>
+            <div class="px-5 py-4">
+              <h3 class="text-slate-400 text-xs uppercase tracking-wide mb-3">Documents</h3>
+              <div class="space-y-2">
+                <% opp_documents.each do |document| %>
+                  <div class="bg-slate-800/50 rounded-lg p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="text-cream text-sm truncate"><%= document.title %></p>
+                      <% if document.signed? %>
+                        <p class="text-emerald-400 text-xs">Signed <%= document.signed_at.strftime("%d %b %Y") %></p>
+                      <% else %>
+                        <p class="text-slate-500 text-xs">Shared <%= document.shared_at&.strftime("%d %b %Y") %></p>
+                      <% end %>
+                    </div>
+                    <div class="shrink-0">
+                      <% if document.signed? %>
+                        <%= link_to "View", portal_document_path(document),
+                            class: "text-amber-500 hover:text-amber-400 text-xs font-semibold transition-colors" %>
+                      <% else %>
+                        <%= link_to "Review & Sign", sign_portal_document_path(document),
+                            class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors" %>
+                      <% end %>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center">
+    <p class="text-slate-400 text-sm">Nothing to show here yet.</p>
+    <p class="text-slate-500 text-xs mt-1">When Simon shares a proposal, sends an invoice, or shares a document, it'll appear here.</p>
+  </div>
+<% end %>

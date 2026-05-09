@@ -1,0 +1,54 @@
+<% form_id ||= "contact-form" %>
+<% field_prefix ||= "contact" %>
+<% form_heading ||= "Start your project" %>
+<% form_subheading ||= "Tell us about your idea and we'll get back to you within 24 hours." %>
+<% form_description_label ||= "What do you want to build?" %>
+<% form_description_placeholder ||= "Give us a brief overview..." %>
+<% submit_text ||= "Get Started" %>
+<% source ||= "home" %>
+
+<div id="<%= form_id %>-wrapper">
+  <div class="mb-6">
+    <h2 class="font-display text-xl md:text-2xl font-bold text-cream mb-2"><%= form_heading %></h2>
+    <p class="text-slate-400 text-sm"><%= form_subheading %></p>
+  </div>
+
+  <%= form_with model: contact, url: leads_path, id: form_id, class: "space-y-4", data: { controller: "form", action: "turbo:submit-start->form#submitting turbo:submit-end->form#submitted" } do |f| %>
+    <%= hidden_field_tag :form_id, form_id %>
+    <%= f.hidden_field :source, value: source %>
+  <% if contact.errors.any? %>
+    <div class="bg-red-500/10 border border-red-500/20 rounded-xl p-4 mb-4">
+      <p class="text-red-400 text-sm"><%= contact.errors.full_messages.join(", ") %></p>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="<%= field_prefix %>_name" class="block text-sm font-medium text-cream/70 mb-1.5">Name</label>
+      <%= f.text_field :name, id: "#{field_prefix}_name", class: "w-full bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3 text-cream placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/25 transition-all duration-200 text-sm", placeholder: "Your name" %>
+    </div>
+    <div>
+      <label for="<%= field_prefix %>_email" class="block text-sm font-medium text-cream/70 mb-1.5">Email</label>
+      <%= f.email_field :email, id: "#{field_prefix}_email", class: "w-full bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3 text-cream placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/25 transition-all duration-200 text-sm", placeholder: "you@email.com" %>
+    </div>
+  </div>
+
+  <div>
+    <label for="<%= field_prefix %>_phone" class="block text-sm font-medium text-cream/70 mb-1.5">Phone</label>
+    <%= f.telephone_field :phone, id: "#{field_prefix}_phone", class: "w-full bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3 text-cream placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/25 transition-all duration-200 text-sm", placeholder: "04XX XXX XXX" %>
+  </div>
+
+  <div>
+    <label for="<%= field_prefix %>_project_description" class="block text-sm font-medium text-cream/70 mb-1.5"><%= form_description_label %></label>
+    <%= f.text_area :project_description, id: "#{field_prefix}_project_description", rows: 3, class: "w-full bg-slate-800/50 border border-slate-700/50 rounded-xl px-4 py-3 text-cream placeholder-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/25 transition-all duration-200 resize-none text-sm", placeholder: form_description_placeholder %>
+  </div>
+
+    <div>
+      <%= f.submit submit_text, class: "w-full btn-glow bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold py-3.5 px-6 rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-sm md:text-base", data: { form_target: "submit" } %>
+    </div>
+  <% end %>
+
+  <p class="mt-4 text-center text-slate-500 text-xs">
+    No obligation. We'll respond within 24 hours.
+  </p>
+</div>

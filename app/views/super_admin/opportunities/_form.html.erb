@@ -1,0 +1,78 @@
+<%= form_with(model: [:super_admin, opportunity], class: "space-y-5",
+              data: { controller: "opportunity-form",
+                      action: "combobox:change->opportunity-form#selectionChanged combobox:action->opportunity-form#actionTriggered" }) do |f| %>
+  <% if opportunity.errors.any? %>
+    <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm">
+      <ul class="list-disc list-inside">
+        <% opportunity.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, class: "block text-sm font-medium text-slate-300 mb-1" %>
+    <%= f.text_field :name, placeholder: "e.g. Acme website rebuild",
+        class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors",
+        data: { opportunity_form_target: "nameField", action: "input->opportunity-form#nameInput" } %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :contact_id, "Contact", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= combobox_field name:        "opportunity[contact_id]",
+                         options:     Contact.active.order(:name).map { |c| { value: c.id, label: c.name } },
+                         selected:    opportunity.contact_id,
+                         placeholder: "— No contact —",
+                         controller_data: { opportunity_form_target: "contactCombobox" } %>
+    </div>
+    <div>
+      <%= f.label :company_id, "Company", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= combobox_field name:        "opportunity[company_id]",
+                         options:     Company.ordered.map { |c| { value: c.id, label: c.name } },
+                         selected:    opportunity.company_id,
+                         placeholder: "— No company —",
+                         creatable:   { name: "opportunity[new_company_name]", label: "Create" },
+                         actions:     [ { label: "Generate company name from contact", event: "generate-company" } ],
+                         controller_data: { opportunity_form_target: "companyCombobox" } %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :stage, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= combobox_field name:        "opportunity[stage]",
+                         options:     Opportunity::STAGES.map { |s| { value: s, label: s.humanize } },
+                         selected:    opportunity.stage,
+                         placeholder: "Select stage",
+                         blank:       false,
+                         searchable:  false %>
+    </div>
+    <div>
+      <%= f.label :estimated_value_dollars, "Estimated value (AUD)", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 text-sm pointer-events-none">$</span>
+        <%= number_field_tag "opportunity[estimated_value_dollars]",
+            opportunity.estimated_value_dollars&.to_i,
+            step: 1, min: 0, placeholder: "0",
+            class: "w-full bg-slate-800/50 rounded-lg pl-7 pr-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :close_date_estimate, "Estimated close date", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.date_field :close_date_estimate,
+          class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+    <div>
+      <%= f.label :lost_reason, "Lost reason (only if Lost)", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :lost_reason,
+          class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.submit class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-6 rounded-lg text-sm transition-colors cursor-pointer" %>
+  </div>
+<% end %>

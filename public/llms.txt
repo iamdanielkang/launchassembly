@@ -1,0 +1,75 @@
+# Launch Assembly
+
+> Custom software for the AI era. Production-grade software, built onshore in Australia by senior engineers using modern AI tools.
+
+Launch Assembly builds custom software for businesses. Senior engineers, fixed prices, real architecture. We work onshore in Australia, on the same hours as our clients, and we price against the new economics of AI-assisted development instead of the old ones.
+
+## The insight
+
+AI coding tools like Claude Code and Cursor changed what one experienced engineer can ship in a week. Senior engineers now ship in days what used to take months. The cost structure for custom software has changed. Most agencies still bill against the old one; we bill against the new one.
+
+## What we build
+
+- Internal tools: software purpose-built for how your team actually works, instead of bending around SaaS that almost fits.
+- SaaS replacements: replace clunky off-the-shelf platforms with something that fits your exact workflow.
+- Customer-facing products: real products you can sell to your customers. Real auth, real billing, real architecture.
+- AI features: custom AI workflows built into existing software. Practical automation, not demos.
+- Ops platforms: internal systems for operations, reporting, automation, approvals.
+- Mobile apps: one Rails codebase wrapped in real native iOS and Android shells via Hotwire Native.
+
+## How we're different
+
+- Properly engineered software. Real architectural decisions, real data modelling, real system design from people who have shipped production software for years. AI writes the characters of code; the judgment is human.
+- Built onshore, in your timezone. Same hours, same language, same legal jurisdiction. No 14-hour async loops to clarify a button label.
+- Prices that reflect the new reality. If software is an order of magnitude more efficient to build, the price should reflect that. We pass the savings on.
+- Fixed prices, not hourly. Priced against the outcome, so our incentives match yours instead of pointing at billable time.
+- Scope that flexes within reason. Real projects shift. Small changes get absorbed without re-quoting. Genuine v2 work gets called out up front.
+- Maintenance that isn't a racket. Bug fixes after launch are included for a meaningful window. Optional retainers after that, priced reasonably.
+
+## Who we build for
+
+- Operators stuck on SaaS that almost fits. The workarounds have become the workflow.
+- Founders shipping products to customers. Real architecture, real auth, real billing.
+- Teams drowning in manual workflows. Spreadsheets, copy-paste between systems, the same form filled in three times.
+- Companies replacing legacy software. Old internal tools held together by one person who left.
+
+## Process
+
+1. Discovery: a real conversation about what you're trying to do. No pressure to commit.
+2. Proposal: a detailed scope with a fixed price. You see what you're getting before signing.
+3. Build and deploy: we build in the open, on a live URL. You can poke at it as it takes shape.
+4. Feedback and revision: real software in front of real users surfaces things wireframes can't.
+5. Launch and handover: final deploy, documentation, credentials, walkthrough. Bug fixes covered for a meaningful window.
+
+## Selected work
+
+- Podseeker: podcast intelligence SaaS. Scaled to 1000+ users, then sold. https://podseeker.co
+- Hooroo.ai: AI answering service for home service businesses. Handles calls, books jobs. https://hooroo.ai
+- ScoutUp.ai: AI phone interviews for high-volume recruitment. https://scoutup.ai
+- CrossChat AI: multi-model AI chat platform. Compare LLMs side by side. https://crosschatai.com
+- Wellplay: marketplace for venues to book and manage live performers. https://wellplay.onrender.com/
+
+## Stack
+
+Ruby on Rails, Hotwire (Turbo + Stimulus), Tailwind CSS, PostgreSQL, deployed on Fly.io. Mobile via Hotwire Native. AI features via the Anthropic API.
+
+## After launch
+
+- Bug fixes for what we built are included.
+- Optional retainers for ongoing improvements, monitoring, small features.
+- Most clients come back to add more, with the same team and same codebase.
+
+## Founder
+
+Launch Assembly was founded by Simon Thompson, who has spent years building, launching, and scaling software products. He's coached founders at accelerators and shipped tools used by thousands. Launch Assembly exists because the tools changed and most of the industry hasn't caught up.
+
+## Pages
+
+- [Home](https://launchassembly.com.au/): main pitch, work, process, FAQ.
+- [AI automation](https://launchassembly.com.au/ai): AI-specific landing page focused on automating bottlenecks in existing operations.
+- [Blog](https://launchassembly.com.au/blog): writing on custom software, AI, and how we build.
+
+## Contact
+
+- Website: https://launchassembly.com.au
+- Email: simon@launchassembly.com.au

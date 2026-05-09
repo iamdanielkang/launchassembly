@@ -1,0 +1,493 @@
+<% content_for :title, "AI features and automation, built into your business | Launch Assembly" %>
+<% content_for :meta_description, "Custom AI features and automation for your business. We find the highest-impact opportunities in your existing workflows and build production-grade AI into them. Onshore Australian engineers." %>
+<% content_for :canonical_url, "https://launchassembly.com.au/ai" %>
+
+<%# FAQPage + Service structured data %>
+<% content_for :structured_data do %>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of processes can AI automate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost any repetitive, rules-based, or data-heavy task. Common examples include data entry and processing, customer follow-ups, report generation, document handling, scheduling, and quality checks. If your team does it the same way every time, AI can probably handle it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will AI automation integrate with our existing tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We build AI solutions that plug into the tools you already use, including your CRM, accounting software, email platform, spreadsheets, or internal systems. No need to replace what's working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we own the solution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, 100%. Once the project is complete and paid for, you own the code outright. You can host it wherever you like, modify it, or hand it to another developer. No lock-in, no licensing fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the AI makes mistakes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We build in safeguards, validation checks, and human-in-the-loop workflows where appropriate. AI handles the heavy lifting, but critical decisions can still require human approval. We design for reliability first."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Custom AI features and automation",
+  "provider": {
+    "@id": "https://launchassembly.com.au/#organization"
+  },
+  "description": "Custom AI features and automation built into existing business software. We find the highest-impact opportunities in your workflows and build production-grade AI into them.",
+  "url": "https://launchassembly.com.au/ai",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Australia"
+  },
+  "serviceType": "AI software development"
+}
+</script>
+<% end %>
+
+<% content_for :head do %>
+<style>
+  .v1-mono { font-variant-numeric: tabular-nums; }
+  .v1-hairline { border-color: rgba(45, 56, 72, 0.55); }
+  .v1-hairline-soft { border-color: rgba(45, 56, 72, 0.32); }
+  .v1-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(45, 56, 72, 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(45, 56, 72, 0.16) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 35%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, #000 35%, transparent 78%);
+  }
+  .v1-eyebrow {
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .v1-link { transition: color .15s ease; }
+  .v1-link:hover { color: var(--color-cream); }
+  .v1-form-card {
+    background: rgba(21, 27, 35, 0.65);
+    border: 1px solid rgba(45, 56, 72, 0.55);
+    backdrop-filter: blur(8px);
+  }
+  .v1-headline { letter-spacing: -0.025em; font-weight: 700; line-height: 1.02; }
+  .v1-h2 { letter-spacing: -0.02em; font-weight: 700; line-height: 1.05; }
+  .v1-tag {
+    border: 1px solid rgba(45, 56, 72, 0.6);
+    background: rgba(28, 36, 50, 0.35);
+  }
+  .v1-card {
+    background: linear-gradient(160deg, rgba(28, 36, 50, 0.45), rgba(15, 20, 25, 0.7));
+    border: 1px solid rgba(45, 56, 72, 0.5);
+    transition: border-color .2s ease;
+  }
+  .v1-card:hover { border-color: rgba(245, 158, 11, 0.3); }
+</style>
+<% end %>
+
+<div class="bg-slate-950 text-cream">
+
+  <%# ── Nav ─────────────────────────────────────────────────────────── %>
+  <nav class="fixed top-0 inset-x-0 z-40 bg-slate-950/85 backdrop-blur-md border-b v1-hairline-soft">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-display text-lg font-semibold tracking-tight">
+        Launch<span class="text-amber-500">Assembly</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+        <a href="#insight" class="v1-link">Our difference</a>
+        <a href="#approach" class="v1-link">Approach</a>
+        <a href="#work" class="v1-link">Work</a>
+        <a href="#process" class="v1-link">Process</a>
+        <a href="#faq" class="v1-link">FAQ</a>
+        <%= link_to "Blog", blog_index_path, class: "v1-link" %>
+      </div>
+      <div class="flex items-center gap-3">
+        <%= render "shared/theme_toggle" %>
+        <a href="#contact" class="text-sm font-semibold bg-cream text-slate-950 px-4 py-2 rounded-md hover:bg-cream/90 transition-colors">Start a project</a>
+      </div>
+    </div>
+  </nav>
+
+  <%# ── Hero ─────────────────────────────────────────────────────── %>
+  <section class="relative pt-28 md:pt-36 pb-16">
+    <div class="absolute inset-0 v1-grid-bg pointer-events-none"></div>
+    <div class="relative max-w-6xl mx-auto px-6">
+      <div class="grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-center">
+
+        <div>
+          <span class="inline-flex items-center gap-2 v1-eyebrow text-amber-500 mb-5">
+            <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+            AI built into real software
+          </span>
+          <h1 class="font-display v1-headline text-5xl md:text-6xl xl:text-[72px]">
+            AI built into<br>
+            <span class="text-amber-500">your business.</span>
+          </h1>
+          <p class="mt-7 text-lg md:text-xl text-slate-400 leading-relaxed max-w-xl">
+            We find the highest-impact AI opportunities inside your existing operations and build production-grade software around them. Less manual work, fewer errors, faster results.
+          </p>
+
+          <%# What we automate tag strip %>
+          <div class="mt-8">
+            <div class="v1-eyebrow text-slate-500 mb-3">Where AI fits</div>
+            <div class="flex flex-wrap gap-1.5">
+              <% ["Document handling", "Customer follow-ups", "Voice and phone", "Reporting", "Data entry", "Approvals", "Quality checks"].each do |tag| %>
+                <span class="v1-tag rounded-full px-2.5 py-1 text-[12px] text-slate-300"><%= tag %></span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="v1-form-card rounded-xl p-6 md:p-7">
+            <%= render "contacts/form",
+              contact: Contact.new,
+              form_id: "ai-hero-contact-form",
+              field_prefix: "ai_hero_lead",
+              source: "ai" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Testimonial strip ──────────────────────────────────────────── %>
+  <section class="border-y v1-hairline-soft">
+    <div class="max-w-3xl mx-auto px-6 py-10 text-center">
+      <p class="text-base md:text-lg text-cream/85 leading-relaxed font-light">
+        "The speed and quality of delivery was genuinely impressive. I can't recommend Launch Assembly highly enough."
+      </p>
+      <p class="mt-3 v1-eyebrow text-slate-500">
+        Max Gorvel · Founder, Wellplay
+      </p>
+    </div>
+  </section>
+
+  <%# ── The Insight ──────────────────────────────────────────────── %>
+  <section id="insight" class="py-24">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">Our difference</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          Most businesses don't need <span class="text-amber-500">an AI strategy.</span><br class="hidden md:block">
+          <span class="text-slate-500">They need AI in the right two or three places.</span>
+        </h2>
+        <p class="mt-6 text-slate-400 text-lg leading-relaxed max-w-2xl">
+          The high-leverage opportunity is rarely a sweeping platform-wide rebuild. It's the handful of repetitive, rules-based, judgment-light tasks your team is doing manually right now. Find those, build AI directly into the workflow, and the gains stack up fast.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-px bg-slate-800/45 border v1-hairline">
+        <div class="bg-slate-950 p-8 md:p-10">
+          <div class="font-display text-amber-500 text-7xl md:text-8xl font-bold tracking-[-0.04em] leading-none">2–3</div>
+          <p class="mt-5 text-slate-400 text-base leading-relaxed max-w-sm">
+            Highest-impact AI opportunities most operations have, hiding inside existing manual work.
+          </p>
+        </div>
+        <div class="bg-slate-950 p-8 md:p-10">
+          <div class="font-display text-cream text-7xl md:text-8xl font-bold tracking-[-0.04em] leading-none">~0</div>
+          <p class="mt-5 text-slate-400 text-base leading-relaxed max-w-sm">
+            Of those that get solved by buying another generic AI SaaS tool.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Where most AI projects go wrong ───────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">The pitfalls</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          Four ways businesses try to "do AI" today.<br class="hidden md:block">
+          <span class="text-slate-500">Three of them go nowhere.</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <% [
+          ["Option 1", "Generic AI SaaS", ["Built for everyone, fits no one", "Doesn't know your data or workflow", "You still end up doing it manually"]],
+          ["Option 2", "ChatGPT in a browser tab", ["Lives outside your systems", "Nothing audited or repeatable", "Falls apart at any scale"]],
+          ["Option 3", "Internal hack project", ["Demo works, production doesn't", "No data model, no integrations", "Quietly abandoned in a month"]],
+          ["Option 4", "Custom AI in real software", ["Built around your actual workflow", "Hooks into the systems you use", "Holds up under real volume"]]
+        ].each_with_index do |(label, title, points), i| %>
+          <% last = (i == 3) %>
+          <div class="v1-card rounded-xl p-7 <%= "ring-1 ring-amber-500/30" if last %>">
+            <div class="v1-eyebrow <%= last ? "text-amber-500" : "text-slate-500" %> mb-3"><%= label %></div>
+            <h3 class="font-display text-xl font-semibold tracking-[-0.02em] mb-5"><%= title %></h3>
+            <ul class="space-y-3">
+              <% points.each do |point| %>
+                <li class="flex items-start gap-2.5 text-sm text-slate-400 leading-snug">
+                  <% if last %>
+                    <svg class="w-4 h-4 mt-0.5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                  <% else %>
+                    <svg class="w-4 h-4 mt-0.5 text-red-400/80 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                  <% end %>
+                  <span><%= point %></span>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      </div>
+
+      <p class="mt-10 text-center text-slate-400 text-base max-w-2xl mx-auto">
+        AI only earns its place when it's wired into how your business actually runs. So that's what we build.
+      </p>
+    </div>
+  </section>
+
+  <%# ── How we build (principles) ────────────────────────────────── %>
+  <section id="approach" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">The Launch Assembly approach</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          What custom AI software should actually look like.
+        </h2>
+        <p class="mt-5 text-slate-400 text-lg leading-relaxed">
+          A short list of principles we run every AI project against. If we can't tick all of these, the project isn't worth taking on.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 border-y v1-hairline-soft py-12">
+        <% [
+          ["AI inside real software", "Not a chatbot bolted to the side. The AI lives inside the tool your team actually uses, with a real data model, real auth, real integrations."],
+          ["Built around the highest-leverage tasks", "We map your workflows and pick the two or three places AI will actually move the needle. Everything else stays the way it works today."],
+          ["Human-in-the-loop where it matters", "Reviews, approvals, validation steps for anything consequential. AI does the heavy lifting; the high-stakes calls stay with people."],
+          ["Onshore engineering, not prompt-tweaking", "Real architectural decisions, real data modelling, real evaluation. Senior engineers who've shipped production AI software, not contractors copying tutorials."],
+          ["Fixed prices, not hourly", "Priced against the outcome. Hourly billing rewards taking longer; we'd rather our incentives match yours."],
+          ["You own the model and the code", "No proprietary platform you can never leave. The whole thing is yours, deployable wherever you want."]
+        ].each_with_index do |(title, copy), i| %>
+          <div class="flex gap-5">
+            <div class="v1-mono text-amber-500 text-xs tabular-nums shrink-0 pt-1"><%= "0#{i + 1}" %></div>
+            <div>
+              <h3 class="font-display text-lg font-semibold tracking-[-0.02em]"><%= title %></h3>
+              <p class="mt-2 text-slate-400 text-sm leading-relaxed"><%= copy %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Selected AI work ───────────────────────────────────────── %>
+  <section id="work" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+        <div>
+          <span class="v1-eyebrow text-amber-500">Selected AI work</span>
+          <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">Real AI products, shipped.</h2>
+        </div>
+        <p class="text-slate-400 max-w-md text-sm md:text-base">All live right now. Click any to see for yourself.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <% projects = [
+          ["Hooroo.ai", "hooroo-ui-image.png", "AI answering service for home service businesses. Handles calls, books jobs.", "https://hooroo.ai"],
+          ["ScoutUp.ai", "scoutup.png", "AI phone interviews for high-volume recruitment. Consistent, unbiased screening.", "https://scoutup.ai"],
+          ["CrossChat AI", "crosschat-site.png", "Multi-model AI chat platform. Compare LLMs side by side.", "https://crosschatai.com"]
+        ] %>
+        <% projects.each do |name, img, copy, url| %>
+          <a href="<%= url %>" target="_blank" rel="noopener" class="block border v1-hairline rounded-xl overflow-hidden hover:border-amber-500/40 transition-colors group">
+            <div class="aspect-[16/10] bg-slate-900 p-3 overflow-hidden">
+              <%= image_tag "portfolio/#{img}", class: "w-full h-full object-contain object-top rounded-md", alt: name %>
+            </div>
+            <div class="p-5 border-t v1-hairline-soft">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="font-display font-semibold text-cream text-sm tracking-tight"><%= name %></h3>
+                <span class="v1-eyebrow text-amber-500">Live</span>
+              </div>
+              <p class="text-sm text-slate-400 leading-snug"><%= copy %></p>
+            </div>
+          </a>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Who we build for ────────────────────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">Who we build for</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          If AI could quietly take half the manual work off your team, we should talk.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-px bg-slate-800/45 border v1-hairline">
+        <% [
+          ["Operations teams running on copy-paste", "Every quote, report, or approval involves moving the same data between three systems by hand. AI removes the manual layer in between."],
+          ["Service businesses drowning in inbound", "Calls, emails, forms, all needing triage and a first response. AI takes the first pass, escalates what matters, and books the rest in."],
+          ["Companies sitting on a pile of unstructured data", "PDFs, emails, transcripts, notes. Useful information, mostly unsearchable. AI turns the pile into something you can actually query."],
+          ["Founders building AI-native products", "You're not bolting AI on, you're building around it. We've shipped multiple AI products from zero, including one that scaled to 1000+ users and exited."]
+        ].each do |title, copy| %>
+          <div class="bg-slate-950 p-8">
+            <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">
+              <span class="text-amber-500/80 mr-2">→</span><%= title %>
+            </h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed"><%= copy %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Process ────────────────────────────── %>
+  <section id="process" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="mb-12">
+        <span class="v1-eyebrow text-amber-500">The process</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">How an AI project actually runs.</h2>
+      </div>
+      <ol class="border-y v1-hairline-soft">
+        <% [
+          ["Discovery and audit", "We map your workflows, look at your data, and identify the highest-ROI AI opportunities. You see the shortlist before any build conversation starts."],
+          ["Solution design", "We design exactly how AI fits into your existing processes. Where it's autonomous, where there's a human in the loop, what data it touches, where it integrates. You approve the plan before code gets written."],
+          ["Build and integrate", "We build in the open, on a live URL, with real data. Push regularly. You can poke at the AI as it takes shape, not wait for a final reveal."],
+          ["Evaluate and tune", "Real workflows, real edge cases. We run evaluations against actual examples from your business and tune until the AI behaves the way it needs to."],
+          ["Launch and iterate", "Go live, monitor performance, improve over time. AI gets better with feedback, and we're there to tune it as your needs shift."]
+        ].each_with_index do |(t, c), i| %>
+          <li class="flex gap-6 py-6 border-b v1-hairline-soft last:border-b-0">
+            <div class="v1-mono text-amber-500 text-xs tabular-nums w-8 shrink-0 pt-1.5"><%= "0#{i + 1}" %></div>
+            <div>
+              <h3 class="font-display font-semibold text-cream tracking-tight"><%= t %></h3>
+              <p class="mt-1.5 text-slate-400 text-sm leading-relaxed"><%= c %></p>
+            </div>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  </section>
+
+  <%# ── After launch ──────────────────────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="max-w-3xl mb-14">
+        <span class="v1-eyebrow text-amber-500">After launch</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">
+          What happens once it's live.
+        </h2>
+        <p class="mt-5 text-slate-400 text-lg leading-relaxed">
+          AI software lives or dies on what happens after launch. We build for that, not for a demo day.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-px bg-slate-800/45 border v1-hairline">
+        <% [
+          ["Bug fixes included", "If something we built breaks, we fix it. Built into every project, not a separate line item."],
+          ["Tuning and evals", "AI behaviour drifts as inputs change. Optional retainers cover ongoing evaluation, prompt tuning, and model upgrades."],
+          ["Extensions and v2s", "Once one workflow is automated, the next one becomes obvious. Same team, same codebase, no onboarding tax."]
+        ].each do |title, copy| %>
+          <div class="bg-slate-950 p-7 md:p-8">
+            <h3 class="font-display text-lg font-semibold tracking-[-0.02em]"><%= title %></h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed"><%= copy %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── About Simon ──────────────────────────────────────────── %>
+  <section class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-4xl mx-auto px-6 grid md:grid-cols-[1fr_2fr] gap-10 items-start">
+      <div class="w-32 h-32 md:w-44 md:h-44 rounded-full overflow-hidden ring-1 ring-slate-800">
+        <%= image_tag "Simon Thompson headshot.JPG", class: "w-full h-full object-cover", alt: "Simon Thompson" %>
+      </div>
+      <div>
+        <span class="v1-eyebrow text-amber-500">A note from the founder</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-4xl">Hey, I'm Simon.</h2>
+        <div class="mt-5 space-y-4 text-slate-400 leading-relaxed">
+          <p>I've spent years building, launching, and scaling software, including multiple AI-powered products from the ground up. One scaled to 1000+ users and exited.</p>
+          <p>AI isn't a buzzword to me. I know where it genuinely earns its place inside a business and where it's just decoration on a deck. Most companies don't need a sweeping AI transformation. They need someone to look at how they actually work, find the right two or three opportunities, and build something that holds up in production.</p>
+          <p>That's what we do at Launch Assembly. Onshore, fixed scope, real engineering.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%# ── FAQ ─────────────────────────────────────────────────────── %>
+  <section id="faq" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="font-display v1-h2 text-3xl md:text-5xl text-center mb-12">Common questions.</h2>
+      <div data-controller="faq" class="border-y v1-hairline-soft">
+        <% [
+          ["What kind of processes can AI automate?",
+           "Almost any repetitive, rules-based, or data-heavy task. Common examples include document handling, customer follow-ups, report generation, scheduling, voice and phone workflows, and quality checks. If your team does it the same way every time, AI can probably handle it."],
+          ["Will it integrate with our existing tools?",
+           "Yes. We build AI into the tools you already use. CRM, accounting, email, internal APIs, spreadsheets, whatever it is. We confirm integration scope in the proposal so there are no surprises."],
+          ["What if the AI makes mistakes?",
+           "We build in safeguards, validation checks, and human-in-the-loop workflows where it matters. Reviews and approvals for anything consequential. Reliability is the default, not an afterthought."],
+          ["How is this different from buying an off-the-shelf AI tool?",
+           "Off-the-shelf tools are built for everyone, which means they fit no one in particular. They don't know your data, your workflows, or your edge cases. Custom software built around your actual operations is a different category of useful."],
+          ["Do we need technical knowledge to use it?",
+           "Not at all. We build the AI into software your team already knows how to use. Training and documentation are included so everyone is confident from day one."],
+          ["What technology do you build with?",
+           "Ruby on Rails, Hotwire, Tailwind, PostgreSQL, deployed on Fly.io. AI features via the Anthropic API (Claude), with proper evaluation, prompt caching, and human-in-the-loop where appropriate. Battle-tested stack we know inside out."],
+          ["Do we own the code and the model setup?",
+           "Yes, 100%. Once the project is paid for, you own the code outright. No proprietary platform you can never leave, no licensing fees, no lock-in."],
+          ["What happens after launch?",
+           "Bug fixes for what we built are included for a meaningful window. Optional retainers cover ongoing evaluation, prompt tuning, model upgrades, and small features. You can also walk away with everything we built and run it yourself."]
+        ].each do |q, a| %>
+          <div data-faq-target="item" class="border-b v1-hairline-soft last:border-b-0">
+            <button type="button" data-action="click->faq#toggle" class="w-full flex items-center justify-between gap-6 py-5 text-left">
+              <span class="font-display font-semibold text-cream tracking-tight"><%= q %></span>
+              <svg class="w-4 h-4 text-amber-500 shrink-0 transition-transform" data-faq-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.25"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="faq-content" data-faq-target="content"><div><div class="pb-5 text-slate-400 text-sm leading-relaxed pr-10"><%= a %></div></div></div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Contact ─────────────────────────────────────────────────── %>
+  <section id="contact" class="py-24 border-t v1-hairline-soft">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <span class="v1-eyebrow text-amber-500">Start a project</span>
+        <h2 class="mt-4 font-display v1-h2 text-3xl md:text-5xl">Tell us what's eating your team's time<br class="hidden md:block">and we'll show you where AI fits.</h2>
+        <p class="mt-5 text-slate-400 text-lg max-w-xl mx-auto">A short message is enough. We'll reply within a working day to set up a call.</p>
+      </div>
+      <div class="max-w-xl mx-auto v1-form-card rounded-xl p-7 md:p-8">
+        <%= render "contacts/form",
+          contact: Contact.new,
+          form_id: "ai-contact-form",
+          field_prefix: "ai_contact_lead",
+          source: "ai" %>
+      </div>
+    </div>
+  </section>
+
+  <%# ── Footer ────────────────────────────────────────────────── %>
+  <footer class="border-t v1-hairline-soft py-9">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
+      <div class="font-display font-semibold tracking-tight">
+        Launch<span class="text-amber-500">Assembly</span>
+      </div>
+      <p class="text-slate-500">© <%= Time.current.year %> Launch Assembly. All rights reserved.</p>
+    </div>
+  </footer>
+
+</div>

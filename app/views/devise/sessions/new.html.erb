@@ -1,0 +1,44 @@
+<% content_for :head do %>
+  <meta name="robots" content="noindex, nofollow">
+<% end %>
+
+<div class="min-h-screen flex items-center justify-center bg-slate-950 px-4">
+  <div class="w-full max-w-sm">
+    <div class="text-center mb-8">
+      <h1 class="font-display text-2xl font-bold text-cream">Launch Assembly</h1>
+      <p class="text-slate-400 text-sm mt-2">Sign in to your account</p>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium text-slate-300 mb-1" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email",
+              class: "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-cream text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-colors" %>
+        </div>
+
+        <div>
+          <%= f.label :password, class: "block text-sm font-medium text-slate-300 mb-1" %>
+          <%= f.password_field :password, autocomplete: "current-password",
+              class: "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-cream text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-colors" %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <div class="flex items-center gap-2">
+            <%= f.check_box :remember_me, class: "rounded border-slate-600 bg-slate-800 text-amber-500 focus:ring-amber-500/50" %>
+            <%= f.label :remember_me, class: "text-sm text-slate-400" %>
+          </div>
+        <% end %>
+
+        <div>
+          <%= f.submit "Sign in",
+              class: "w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-4 rounded-lg text-sm transition-colors cursor-pointer" %>
+        </div>
+      <% end %>
+
+      <% if flash[:alert] %>
+        <p class="text-red-400 text-sm mt-4 text-center"><%= flash[:alert] %></p>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,92 @@
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="font-display text-2xl font-semibold tracking-tight text-cream">Opportunities</h1>
+    <p class="text-slate-400 text-sm mt-1"><%= @opportunities.count %> total</p>
+  </div>
+  <div class="flex gap-2">
+    <%= link_to "Table", super_admin_opportunities_path(view: "table"),
+        class: "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors #{@view == 'table' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-cream'}" %>
+    <%= link_to "Kanban", super_admin_opportunities_path(view: "kanban"),
+        class: "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors #{@view == 'kanban' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400 hover:text-cream'}" %>
+    <%= link_to "+ Opportunity", new_super_admin_opportunity_path,
+        class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors" %>
+  </div>
+</div>
+
+<div class="flex gap-3 mb-6 text-sm">
+  <%= link_to "← Contacts", super_admin_contacts_path, class: "text-slate-400 hover:text-cream transition-colors" %>
+  <%= link_to "Companies", super_admin_companies_path, class: "text-amber-500 hover:text-amber-400 transition-colors" %>
+</div>
+
+<% if @view == "kanban" %>
+  <div class="flex gap-4 overflow-x-auto pb-2">
+    <% Opportunity::STAGES.each do |stage| %>
+      <div class="card rounded-xl p-4 w-72 shrink-0">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-cream font-medium text-sm capitalize"><%= stage.humanize %></h3>
+          <span class="text-slate-500 text-xs"><%= @grouped_by_stage[stage].size %></span>
+        </div>
+        <div class="space-y-2">
+          <% @grouped_by_stage[stage].each do |opp| %>
+            <%= link_to super_admin_opportunity_path(opp),
+                class: "block bg-slate-950/80 rounded-lg p-3 ring-1 ring-white/[0.06] hover:ring-amber-500/30 transition-all" do %>
+              <p class="text-cream text-sm font-medium truncate"><%= opp.name %></p>
+              <p class="text-slate-500 text-xs mt-1">
+                <% if opp.company.present? %><%= opp.company.name %><% elsif opp.contact.present? %><%= opp.contact.name %><% end %>
+              </p>
+              <% if opp.estimated_value_cents.present? %>
+                <p class="text-amber-400 text-xs mt-1">$<%= number_with_precision(opp.estimated_value_dollars, precision: 0, delimiter: ",") %></p>
+              <% end %>
+            <% end %>
+          <% end %>
+          <% if @grouped_by_stage[stage].empty? %>
+            <p class="text-slate-600 text-xs italic">Nothing here</p>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="bg-slate-900/50 rounded-xl overflow-hidden overflow-x-auto ring-1 ring-white/[0.06]">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="border-b border-white/[0.06] text-slate-400 text-left">
+          <th class="px-5 py-3.5 font-medium whitespace-nowrap">Name</th>
+          <th class="px-5 py-3.5 font-medium whitespace-nowrap">Contact</th>
+          <th class="px-5 py-3.5 font-medium whitespace-nowrap">Company</th>
+          <th class="px-5 py-3.5 font-medium whitespace-nowrap">Stage</th>
+          <th class="px-5 py-3.5 font-medium whitespace-nowrap">Value</th>
+          <th class="px-5 py-3.5 font-medium whitespace-nowrap">Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @opportunities.each do |opp| %>
+          <tr class="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors cursor-pointer"
+              onclick="Turbo.visit('<%= super_admin_opportunity_path(opp) %>')">
+            <td class="px-5 py-3.5 text-cream font-medium"><%= opp.name %></td>
+            <td class="px-5 py-3.5 text-slate-400"><%= opp.contact&.name || "—" %></td>
+            <td class="px-5 py-3.5 text-slate-400"><%= opp.company&.name || "—" %></td>
+            <td class="px-5 py-3.5">
+              <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium
+                <%= case opp.stage
+                    when "won"  then "bg-emerald-500/20 text-emerald-300"
+                    when "lost" then "bg-red-500/10 text-red-400"
+                    else "bg-slate-800 text-slate-300"
+                    end %>">
+                <%= opp.stage.humanize %>
+              </span>
+            </td>
+            <td class="px-5 py-3.5 text-amber-400 tabular-nums">
+              <% if opp.estimated_value_cents.present? %>$<%= number_with_precision(opp.estimated_value_dollars, precision: 0, delimiter: ",") %><% else %>—<% end %>
+            </td>
+            <td class="px-5 py-3.5 text-slate-500 whitespace-nowrap"><%= opp.updated_at.strftime("%d %b %Y") %></td>
+          </tr>
+        <% end %>
+
+        <% if @opportunities.empty? %>
+          <tr><td colspan="6" class="px-5 py-8 text-center text-slate-500">No opportunities yet.</td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

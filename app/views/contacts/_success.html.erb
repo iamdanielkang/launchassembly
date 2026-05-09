@@ -1,0 +1,57 @@
+<% form_id ||= "contact-form" %>
+<% include_pixel ||= false %>
+
+<div id="<%= form_id %>-wrapper" class="text-center py-12">
+  <div class="inline-flex items-center justify-center w-16 h-16 bg-amber-500/10 rounded-full mb-6">
+    <svg class="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+  </div>
+  <h3 class="text-2xl font-semibold text-cream mb-2">Message received!</h3>
+  <p class="text-slate-400">We'll get back to you within 24 hours to discuss your project.</p>
+</div>
+
+<%# Google Analytics - generate_lead Event %>
+<% if include_pixel %>
+<script>
+  (function() {
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'generate_lead', {
+        form_id: '<%= form_id %>',
+        source: '<%= contact.try(:source) || "home" %>'
+      });
+      console.log('[GA4] generate_lead event fired');
+    }
+  })();
+</script>
+<% end %>
+
+<%# Meta Pixel - CompleteRegistration Event %>
+<%# Only fire once (on the first form replacement, not the second) %>
+<% if include_pixel && defined?(event_id) && event_id.present? %>
+<script>
+  (function() {
+    // Fire CompleteRegistration event with matching event_id for deduplication
+    if (typeof fbq !== 'undefined') {
+      // User data for advanced matching (will be auto-hashed by the pixel)
+      var userData = <%= raw meta_pixel_data.to_json %>;
+      
+      // Set user data for this session (advanced matching)
+      fbq('init', '<%= ENV["META_PIXEL_ID"] %>', userData);
+      
+      // Fire the CompleteRegistration event
+      fbq('track', 'CompleteRegistration', {
+        content_name: 'Lead Form Submission',
+        content_category: '<%= contact.try(:source) || "home" %>',
+        status: 'complete'
+      }, {
+        eventID: '<%= event_id %>'
+      });
+      
+      console.log('[Meta Pixel] CompleteRegistration event fired with eventID: <%= event_id %>');
+    } else {
+      console.warn('[Meta Pixel] fbq not available');
+    }
+  })();
+</script>
+<% end %>

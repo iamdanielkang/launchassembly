@@ -1,0 +1,73 @@
+<%= form_with(model: [:super_admin, contact], class: "space-y-5") do |f| %>
+  <% if contact.errors.any? %>
+    <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm">
+      <ul class="list-disc list-inside">
+        <% contact.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :name, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :name, class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+
+    <div>
+      <%= f.label :email, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.email_field :email, class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :phone, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= f.text_field :phone, class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors" %>
+    </div>
+
+    <div>
+      <%= f.label :company_id, "Company", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= combobox_field name:        "contact[company_id]",
+                         options:     Company.ordered.map { |c| { value: c.id, label: c.name } },
+                         selected:    f.object.company_id,
+                         placeholder: "— No company —" %>
+      <p class="text-slate-500 text-xs mt-1">Auto-detected from email domain on save when blank.</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <%= f.label :lead_score, "Score", class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= combobox_field name:        "contact[lead_score]",
+                         options:     [
+                           { value: 1, label: "★☆☆☆  1" },
+                           { value: 2, label: "★★☆☆  2" },
+                           { value: 3, label: "★★★☆  3" },
+                           { value: 4, label: "★★★★  4" }
+                         ],
+                         selected:    f.object.lead_score,
+                         placeholder: "— No score",
+                         searchable:  false %>
+    </div>
+
+    <div>
+      <%= f.label :source, class: "block text-sm font-medium text-slate-300 mb-1" %>
+      <%= combobox_field name:        "contact[source]",
+                         options:     Contact::SOURCES.map { |s| { value: s, label: s.capitalize } },
+                         selected:    f.object.source,
+                         placeholder: "Select source",
+                         searchable:  false %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :project_description, class: "block text-sm font-medium text-slate-300 mb-1" %>
+    <%= f.text_area :project_description, rows: 4, class: "w-full bg-slate-800/50 rounded-lg px-3 py-2.5 text-cream text-sm ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors resize-y" %>
+  </div>
+
+  <div>
+    <%= f.submit class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-6 rounded-lg text-sm transition-colors cursor-pointer" %>
+  </div>
+<% end %>

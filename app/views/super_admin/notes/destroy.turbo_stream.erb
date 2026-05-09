@@ -1,0 +1,8 @@
+<%= turbo_stream.remove ActionView::RecordIdentifier.dom_id(@note) %>
+
+<% if @note.contact %>
+  <% @note.contact.notes.reload %>
+  <%= turbo_stream.replace "notes_indicator_#{@note.contact.id}" do %>
+    <%= render partial: "super_admin/contacts/notes_indicator", locals: { contact: @note.contact } %>
+  <% end %>
+<% end %>

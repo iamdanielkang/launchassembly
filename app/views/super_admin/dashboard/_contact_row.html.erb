@@ -1,0 +1,262 @@
+<%
+  creating_opp = local_assigns.fetch(:creating_opp, false)
+  opportunity  = local_assigns[:opportunity]
+  primary_opp  = contact.opportunities.order(created_at: :desc).first
+  row_link     = primary_opp ? super_admin_opportunity_path(primary_opp) : super_admin_contact_path(contact)
+  input_classes = "w-full bg-slate-800/50 rounded px-2 py-1 text-cream text-xs ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors"
+%>
+
+<tbody id="<%= dom_id(contact, :dashboard) %>" data-controller="dashboard-row">
+  <tr class="border-b border-white/[0.04] hover:bg-white/[0.02] transition-colors">
+    <%# Name / Email / Phone cell %>
+    <td class="px-5 py-3.5" onclick="event.stopPropagation()">
+      <%# Name %>
+      <div data-controller="inline-edit" class="mb-0.5">
+        <p data-inline-edit-target="display" data-action="click->inline-edit#show"
+           class="text-cream font-medium border-b border-dotted border-slate-600 inline cursor-pointer hover:border-amber-500/50 transition-colors">
+          <%= contact.name %>
+        </p>
+        <div data-inline-edit-target="editor" hidden>
+          <%= form_with(url: super_admin_dashboard_update_contact_path(contact), method: :patch, data: { turbo_frame: "_top" }) do %>
+            <input type="text" name="contact[name]" value="<%= contact.name %>"
+              data-action="keydown->inline-edit#submitOnEnter blur->inline-edit#cancel"
+              class="<%= input_classes %> font-medium">
+          <% end %>
+        </div>
+      </div>
+
+      <%# Email %>
+      <div data-controller="inline-edit" class="mb-0.5">
+        <p data-inline-edit-target="display" data-action="click->inline-edit#show"
+           class="text-slate-500 text-xs border-b border-dotted border-slate-700 inline cursor-pointer hover:border-amber-500/50 transition-colors">
+          <%= contact.email %>
+        </p>
+        <div data-inline-edit-target="editor" hidden>
+          <%= form_with(url: super_admin_dashboard_update_contact_path(contact), method: :patch, data: { turbo_frame: "_top" }) do %>
+            <input type="email" name="contact[email]" value="<%= contact.email %>"
+              data-action="keydown->inline-edit#submitOnEnter blur->inline-edit#cancel"
+              class="<%= input_classes %>">
+          <% end %>
+        </div>
+      </div>
+
+      <%# Phone %>
+      <div data-controller="inline-edit">
+        <p data-inline-edit-target="display" data-action="click->inline-edit#show"
+           class="text-slate-500 text-xs border-b border-dotted border-slate-700 inline cursor-pointer hover:border-amber-500/50 transition-colors">
+          <%= contact.phone.present? ? contact.phone : "Add phone" %>
+        </p>
+        <div data-inline-edit-target="editor" hidden>
+          <%= form_with(url: super_admin_dashboard_update_contact_path(contact), method: :patch, data: { turbo_frame: "_top" }) do %>
+            <input type="text" name="contact[phone]" value="<%= contact.phone %>" placeholder="Phone"
+              data-action="keydown->inline-edit#submitOnEnter blur->inline-edit#cancel"
+              class="<%= input_classes %>">
+          <% end %>
+        </div>
+      </div>
+    </td>
+
+    <%# Company cell %>
+    <td class="px-5 py-3.5" onclick="event.stopPropagation()">
+      <div data-controller="company-inline">
+        <% if contact.company %>
+          <span data-company-inline-target="display" data-action="click->company-inline#show"
+                class="text-slate-400 text-xs border-b border-dotted border-slate-600 cursor-pointer hover:border-amber-500/50 transition-colors">
+            <%= contact.company.name %>
+          </span>
+        <% else %>
+          <span data-company-inline-target="display" data-action="click->company-inline#show"
+                class="text-amber-500/70 text-xs border-b border-dotted border-amber-500/30 cursor-pointer hover:border-amber-500/50 transition-colors">
+            + Add company
+          </span>
+        <% end %>
+
+        <div data-company-inline-target="editor" hidden>
+          <%# Assign existing company %>
+          <%= form_with(url: super_admin_dashboard_update_contact_path(contact), method: :patch, data: { turbo_frame: "_top" }, class: "space-y-1") do %>
+            <select name="contact[company_id]"
+              data-company-inline-target="select"
+              data-action="change->company-inline#changed keydown->company-inline#submitOnEnter"
+              class="<%= input_classes %>">
+              <option value="">— None —</option>
+              <% Company.ordered.each do |c| %>
+                <option value="<%= c.id %>" <%= "selected" if contact.company_id == c.id %>><%= c.name %></option>
+              <% end %>
+              <option value="__new__">+ Create new company...</option>
+            </select>
+          <% end %>
+
+          <%# Create new company %>
+          <div data-company-inline-target="newFields" hidden class="mt-1">
+            <%= form_with(url: super_admin_dashboard_create_company_path(contact_id: contact.id), method: :post, data: { turbo_frame: "_top" }) do %>
+              <div class="flex gap-1">
+                <input type="text" name="company[name]" placeholder="Company name" required
+                  data-action="keydown->company-inline#submitOnEnter"
+                  class="<%= input_classes %> flex-1">
+                <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-2 py-1 rounded text-xs transition-colors cursor-pointer">Add</button>
+                <button type="button" data-action="click->company-inline#cancel" class="text-slate-400 hover:text-cream px-2 py-1 rounded text-xs ring-1 ring-white/10 cursor-pointer">×</button>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <%# Edit current company name/details inline (if assigned) %>
+      <% if contact.company %>
+        <div data-controller="inline-edit" class="mt-1">
+          <span data-inline-edit-target="display" data-action="click->inline-edit#show"
+                class="text-slate-600 text-[10px] cursor-pointer hover:text-slate-400 transition-colors">
+            edit details
+          </span>
+          <div data-inline-edit-target="editor" hidden>
+            <%= form_with(url: super_admin_dashboard_update_company_path(contact.company, contact_id: contact.id), method: :patch, data: { turbo_frame: "_top" }) do %>
+              <div class="space-y-1 mt-1">
+                <input type="text" name="company[name]" value="<%= contact.company.name %>" placeholder="Name"
+                  data-action="keydown->inline-edit#submitOnEnter"
+                  class="<%= input_classes %>">
+                <input type="text" name="company[domain]" value="<%= contact.company.domain %>" placeholder="domain.com"
+                  data-action="keydown->inline-edit#submitOnEnter"
+                  class="<%= input_classes %>">
+                <div class="flex gap-1">
+                  <button type="submit" class="bg-slate-700 hover:bg-slate-600 text-cream font-medium px-2 py-1 rounded text-xs transition-colors cursor-pointer">Save</button>
+                  <button type="button" data-action="click->inline-edit#cancel" class="text-slate-400 hover:text-cream px-2 py-1 rounded text-xs ring-1 ring-white/10 cursor-pointer">×</button>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </td>
+
+    <%# Description cell %>
+    <td class="px-5 py-3.5 max-w-xs" onclick="event.stopPropagation()">
+      <div data-controller="inline-edit">
+        <p data-inline-edit-target="display" data-action="click->inline-edit#show"
+           class="text-slate-400 text-xs line-clamp-2 leading-relaxed border-b border-dotted border-slate-700 cursor-pointer hover:border-amber-500/50 transition-colors">
+          <%= truncate(contact.project_description, length: 100) %>
+        </p>
+        <div data-inline-edit-target="editor" hidden>
+          <%= form_with(url: super_admin_dashboard_update_contact_path(contact), method: :patch, data: { turbo_frame: "_top" }) do %>
+            <textarea name="contact[project_description]" rows="3"
+              data-action="keydown->inline-edit#submitOnEnter"
+              class="<%= input_classes %> resize-y"><%= contact.project_description %></textarea>
+            <div class="flex gap-1 mt-1">
+              <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-2 py-1 rounded text-xs transition-colors cursor-pointer">Save</button>
+              <button type="button" data-action="click->inline-edit#cancel" class="text-slate-400 hover:text-cream px-2 py-1 rounded text-xs ring-1 ring-white/10 cursor-pointer">×</button>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </td>
+
+    <%# Score cell %>
+    <td class="px-5 py-3.5" onclick="event.stopPropagation()">
+      <div data-controller="inline-edit">
+        <span data-inline-edit-target="display" data-action="click->inline-edit#show"
+              class="cursor-pointer border-b border-dotted border-slate-700 hover:border-amber-500/50 transition-colors">
+          <% if contact.lead_score %>
+            <span class="text-amber-400 text-xs"><%= "★" * contact.lead_score %><%= "☆" * (4 - contact.lead_score) %></span>
+          <% else %>
+            <span class="text-slate-600 text-xs">—</span>
+          <% end %>
+        </span>
+        <div data-inline-edit-target="editor" hidden>
+          <%= form_with(url: super_admin_dashboard_update_contact_path(contact), method: :patch, data: { turbo_frame: "_top" }) do %>
+            <select name="contact[lead_score]"
+              data-action="change->inline-edit#submitOnChange keydown->inline-edit#submitOnEnter"
+              class="<%= input_classes %>">
+              <option value="">—</option>
+              <% (1..4).each do |s| %>
+                <option value="<%= s %>" <%= "selected" if contact.lead_score == s %>><%= "★" * s %></option>
+              <% end %>
+            </select>
+          <% end %>
+        </div>
+      </div>
+    </td>
+
+    <%# Opp cell %>
+    <td class="px-5 py-3.5">
+      <% if primary_opp %>
+        <a href="<%= super_admin_opportunity_path(primary_opp) %>" class="inline-block px-1.5 py-0.5 rounded text-[10px] font-medium hover:ring-1 hover:ring-amber-500/30 transition-all
+          <%= case primary_opp.stage
+              when "won"  then "bg-emerald-500/20 text-emerald-300"
+              when "lost" then "bg-red-500/10 text-red-400"
+              else "bg-slate-800 text-slate-300"
+              end %>">
+          <%= primary_opp.stage.humanize %>
+        </a>
+      <% else %>
+        <span onclick="event.stopPropagation()">
+          <%= button_to super_admin_dashboard_create_opportunity_path(contact_id: contact.id, quick: true),
+              method: :post,
+              class: "text-amber-500 hover:text-amber-400 text-xs font-medium transition-colors cursor-pointer bg-transparent border-0 p-0" do %>
+            + Create opp
+          <% end %>
+        </span>
+      <% end %>
+    </td>
+
+    <%# Date cell %>
+    <td class="px-5 py-3.5 text-slate-500 text-xs whitespace-nowrap"><%= contact.created_at.strftime("%d %b %Y") %></td>
+
+    <%# Actions cell %>
+    <td class="px-5 py-3.5" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-1">
+        <a href="<%= row_link %>" class="text-slate-500 hover:text-cream p-1 rounded hover:bg-slate-800 transition-colors" title="View details">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </a>
+        <% if primary_opp %>
+          <button data-action="click->dashboard-row#toggleOpp" class="text-slate-500 hover:text-amber-400 p-1 rounded hover:bg-slate-800 transition-colors cursor-pointer" title="New Opportunity">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+          </button>
+        <% end %>
+      </div>
+    </td>
+  </tr>
+
+  <%# Inline create opportunity row (for contacts that already have an opp) %>
+  <tr data-dashboard-row-target="oppForm" class="bg-slate-950/50" <%= "hidden" unless creating_opp %>>
+    <td colspan="7" class="px-5 py-4 border-b border-white/[0.04]">
+      <% opp = opportunity || Opportunity.new %>
+      <% if opp.errors.any? %>
+        <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-3 py-2 rounded-lg text-xs mb-3">
+          <%= opp.errors.full_messages.join(", ") %>
+        </div>
+      <% end %>
+
+      <p class="text-slate-400 text-xs uppercase tracking-wide mb-2 font-medium">New Opportunity</p>
+      <%= form_with(url: super_admin_dashboard_create_opportunity_path(contact_id: contact.id), method: :post) do |f| %>
+        <div class="grid grid-cols-4 gap-3 items-end">
+          <div>
+            <label class="text-slate-500 text-[10px] uppercase tracking-wide">Name</label>
+            <input type="text" name="opportunity[name]" value="<%= opp.name %>" placeholder="e.g. Website rebuild" required
+              class="w-full bg-slate-800/50 rounded-lg px-3 py-1.5 text-cream text-xs ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors">
+          </div>
+          <div>
+            <label class="text-slate-500 text-[10px] uppercase tracking-wide">Value (AUD)</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 text-xs pointer-events-none">$</span>
+              <input type="number" name="opportunity[estimated_value_dollars]" placeholder="0" min="0" step="1"
+                class="w-full bg-slate-800/50 rounded-lg pl-7 pr-3 py-1.5 text-cream text-xs ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors">
+            </div>
+          </div>
+          <div>
+            <label class="text-slate-500 text-[10px] uppercase tracking-wide">Company</label>
+            <% if contact.company %>
+              <input type="hidden" name="opportunity[company_id]" value="<%= contact.company_id %>">
+              <div class="bg-slate-800/50 rounded-lg px-3 py-1.5 text-slate-400 text-xs ring-1 ring-white/10"><%= contact.company.name %></div>
+            <% else %>
+              <input type="text" name="opportunity[new_company_name]" placeholder="Company name (creates new)" required
+                class="w-full bg-slate-800/50 rounded-lg px-3 py-1.5 text-cream text-xs ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-colors">
+            <% end %>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors cursor-pointer">Create</button>
+            <button type="button" data-action="click->dashboard-row#cancel" class="text-slate-400 hover:text-cream py-1.5 px-3 rounded-lg text-xs transition-colors ring-1 ring-white/10 hover:ring-white/20 cursor-pointer">Cancel</button>
+          </div>
+        </div>
+      <% end %>
+    </td>
+  </tr>
+</tbody>

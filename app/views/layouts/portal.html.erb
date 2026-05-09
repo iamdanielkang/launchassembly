@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Client Portal | LaunchAssembly</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="/icon.png" type="image/png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-slate-950 text-cream antialiased min-h-screen">
+    <%# Top nav %>
+    <header class="bg-slate-900 border-b border-slate-800">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 class="font-display text-lg font-bold text-cream">LaunchAssembly</h1>
+          <p class="text-xs text-slate-400">Client Portal</p>
+        </div>
+        <nav class="flex items-center gap-6">
+          <%= link_to "Dashboard", portal_root_path,
+              class: "text-sm #{request.path == '/portal' ? 'text-cream' : 'text-slate-400 hover:text-cream'} transition-colors" %>
+          <% if current_company.invoices.where.not(status: %w[draft void]).exists? %>
+            <%= link_to "Invoices", portal_invoices_path,
+                class: "text-sm #{request.path.start_with?('/portal/invoices') ? 'text-cream' : 'text-slate-400 hover:text-cream'} transition-colors" %>
+          <% end %>
+          <% if current_company.documents.portal_visible.exists? %>
+            <%= link_to "Documents", portal_documents_path,
+                class: "text-sm #{request.path.start_with?('/portal/documents') ? 'text-cream' : 'text-slate-400 hover:text-cream'} transition-colors" %>
+          <% end %>
+          <% if current_company&.proposals&.where(status: %w[shared accepted])&.exists? %>
+            <%= link_to "Proposals", portal_proposals_path,
+                class: "text-sm #{request.path.start_with?('/portal/proposals') ? 'text-cream' : 'text-slate-400 hover:text-cream'} transition-colors" %>
+          <% end %>
+          <div class="h-4 w-px bg-slate-700"></div>
+          <div class="text-xs text-slate-500"><%= current_company.name %></div>
+        </nav>
+      </div>
+    </header>
+
+    <% if notice.present? || alert.present? %>
+      <div class="max-w-5xl mx-auto px-6 pt-4">
+        <% if notice.present? %>
+          <div class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-4 py-3 rounded-lg text-sm"><%= notice %></div>
+        <% end %>
+        <% if alert.present? %>
+          <div class="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm"><%= alert %></div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <main class="max-w-5xl mx-auto px-6 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>

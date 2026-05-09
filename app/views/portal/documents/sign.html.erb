@@ -1,0 +1,51 @@
+<div class="max-w-3xl" data-controller="document-signature">
+  <div class="mb-8">
+    <h1 class="font-display text-2xl font-bold text-cream">Sign: <%= @document.title %></h1>
+    <p class="text-slate-400 text-sm mt-1">Please review the document below, then type your full name to sign.</p>
+  </div>
+
+  <%# Document content %>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-8 mb-8 max-h-[80vh] overflow-y-auto">
+    <%= render_markdown(@document.body) %>
+  </div>
+
+  <%# Signature form %>
+  <div class="bg-slate-900 border border-slate-800 rounded-xl p-8">
+    <h3 class="font-display text-lg font-bold text-cream mb-4">Your Signature</h3>
+    <p class="text-slate-400 text-sm mb-6">Type your full legal name below. This will serve as your electronic signature.</p>
+
+    <%= form_with(url: execute_portal_document_path(@document), method: :patch, class: "space-y-6") do |f| %>
+      <div>
+        <label for="signee_name" class="block text-sm font-medium text-slate-300 mb-2">Full Name</label>
+        <input type="text" name="signee_name" id="signee_name" required
+               data-document-signature-target="input"
+               data-action="input->document-signature#preview"
+               class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-cream text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-colors"
+               placeholder="Your full legal name">
+      </div>
+
+      <%# Signature preview %>
+      <div class="border border-slate-700 rounded-lg p-6 bg-slate-800/30 min-h-20 flex items-center justify-center">
+        <p data-document-signature-target="preview"
+           class="text-3xl text-cream transition-all"
+           style="font-family: 'Dancing Script', cursive;">
+        </p>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <input type="checkbox" id="agree" required
+               class="mt-1 rounded border-slate-600 bg-slate-800 text-amber-500 focus:ring-amber-500/50">
+        <label for="agree" class="text-slate-300 text-sm">
+          I have read and agree to the terms of this document (<%= @document.title %>). I understand that typing my name above constitutes a legally binding electronic signature.
+        </label>
+      </div>
+
+      <div>
+        <%= f.submit "Sign Document",
+            class: "bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold py-2 px-6 rounded-lg text-sm transition-colors cursor-pointer" %>
+        <%= link_to "Cancel", portal_document_path(@document),
+            class: "ml-3 text-slate-400 hover:text-cream text-sm transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+</div>
