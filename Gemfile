@@ -82,7 +82,7 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem "openssl", "~> 3.3.1"
+  gem "openssl", "~> 4.0.1"
 end
 
 group :development do
